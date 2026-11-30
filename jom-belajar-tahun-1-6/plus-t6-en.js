@@ -47,7 +47,7 @@ X(6, 'en', 3, {
     ['Subordinating conjunctions', 'because, although, when, if.', ['I stayed at home because I was sick.', 'Although it was raining, we played football.', 'Call me when you arrive.', 'If you study, you will pass.']]
   ],
   q: [['___ it was raining, we played football.', ['Although', 'Because', 'So', 'Or'], 0, 'Rain did not stop the game.', 'Although'],
-      ['___ you study hard, you will pass.', ['If', 'But', 'Although', 'Or'], 0, 'A condition.', 'If'],
+      ['___ you study hard, you will pass.', ['If', 'But', 'Although', 'Or'], 0, 'The sentence gives a condition for passing.', 'If'],
       ['Call me ___ you arrive.', ['when', 'but', 'or', 'although'], 0, 'At the time of arriving.', 'when']]
 });
 
@@ -59,7 +59,7 @@ X(6, 'en', 4, {
     ['as … as', 'Equal or not equal.', ['Ali is as tall as Ravi.', 'A cat is not as big as a tiger.', 'This book is as interesting as that one.']]
   ],
   q: [['A cat is ___ big as a tiger.', ['not as', 'as not', 'not more', 'less as'], 0, 'Showing they are not equal.', 'not as'],
-      ['little → less → ___', ['least', 'littlest', 'lesser', 'most little'], 0, 'Irregular form.', 'least'],
+      ['little → less → ___', ['least', 'littlest', 'lesser', 'most little'], 0, 'This adjective has an irregular form. Learn it by heart.', 'least'],
       ['This is the ___ question in the test.', ['easiest', 'easyest', 'most easy', 'easier'], 0, 'y → -iest.', 'easiest']]
 });
 
@@ -97,7 +97,7 @@ X(6, 'en', 7, {
   ],
   q: [['The antonym of "generous" is…', ['selfish', 'kind', 'rich', 'helpful'], 0, 'Someone who does not share.', 'selfish'],
       ['re + write = rewrite. It means…', ['write again', 'not write', 'write badly', 'write first'], 0, 're- means again.', 'write again'],
-      ['A synonym of "enormous" is…', ['huge', 'tiny', 'thin', 'short'], 0, 'Very big.', 'huge'],
+      ['A synonym of "enormous" is…', ['huge', 'tiny', 'thin', 'short'], 0, 'Enormous means very big.', 'huge'],
       ['care + less = careless. It means…', ['without care', 'full of care', 'care again', 'more care'], 0, '-less means without.', 'without care']]
 });
 })();

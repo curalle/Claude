@@ -30,9 +30,9 @@ X(5, 'bm', 2, {
     ['Kata majmuk istilah khusus', 'Istilah bidang tertentu, ditulis terpisah.', ['garis pusat', 'kertas kerja', 'hak milik']],
     ['Kata majmuk mantap', 'Sudah diterima sebagai satu perkataan, ditulis bercantum.', ['matahari', 'kakitangan', 'beritahu', 'kerjasama', 'tandatangan']]
   ],
-  q: [['Ejaan yang betul ialah…', ['kerjasama', 'kerja sama', 'kerja-sama', 'kerjas ama'], 0, 'Kata majmuk mantap ditulis bercantum.', 'Kerjasama.'],
-      ['Ejaan yang betul ialah…', ['air terjun', 'airterjun', 'air-terjun', 'aIr terjun'], 0, 'Rangkai kata bebas ditulis terpisah.', 'Air terjun.'],
-      ['Ejaan yang betul ialah…', ['tandatangan', 'tanda tangan', 'tanda-tangan', 'tandat angan'], 0, 'Kata majmuk mantap.', 'Tandatangan.']]
+  q: [['Ejaan yang betul bagi kata majmuk yang bermaksud bekerja bersama-sama ialah…', ['kerjasama', 'kerja sama', 'kerja-sama', 'kerjas ama'], 0, 'Kata majmuk mantap ditulis bercantum.', 'Kerjasama.'],
+      ['Ejaan yang betul bagi tempat air jatuh dari tebing ialah…', ['air terjun', 'airterjun', 'air-terjun', 'aIr terjun'], 0, 'Rangkai kata bebas ditulis terpisah.', 'Air terjun.'],
+      ['Ejaan yang betul bagi nama yang ditulis sendiri pada surat ialah…', ['tandatangan', 'tanda tangan', 'tanda-tangan', 'tandat angan'], 0, 'Kata majmuk mantap.', 'Tandatangan.']]
 });
 
 X(5, 'bm', 3, {
@@ -64,8 +64,8 @@ X(5, 'bm', 5, {
     ['Ayat seruan', 'Menunjukkan perasaan.', ['Wah, cantiknya!', 'Aduh, sakitnya!', 'Syabas, kamu menang!']]
   ],
   q: [['"Sila masuk." ialah ayat perintah jenis…', ['silaan', 'larangan', 'suruhan', 'permintaan'], 0, 'Menjemput dengan hormat.', 'Silaan.'],
-      ['"Jangan memijak rumput." ialah ayat perintah jenis…', ['larangan', 'silaan', 'suruhan', 'permintaan'], 0, 'Kata "jangan".', 'Larangan.'],
-      ['"Aduh, sakitnya!" ialah ayat…', ['seruan', 'tanya', 'penyata', 'perintah'], 0, 'Meluahkan perasaan.', 'Ayat seruan.']]
+      ['"Jangan memijak rumput." ialah ayat perintah jenis…', ['larangan', 'silaan', 'suruhan', 'permintaan'], 0, 'Ayat yang bermula dengan "jangan" melarang kita.', 'Larangan.'],
+      ['"Aduh, sakitnya!" ialah ayat…', ['seruan', 'tanya', 'penyata', 'perintah'], 0, 'Ayat ini meluahkan perasaan sakit.', 'Ayat seruan.']]
 });
 
 X(5, 'bm', 6, {

@@ -25,7 +25,7 @@ X(6, 'mt', 1, {
     ['Masalah harian', 'Tulis ayat matematik dahulu.', ['3 kotak 12 pensel ditambah 5 pensel: 3 × 12 + 5 = 41', 'RM50 dibahagi 4 orang selepas tolak RM10: (50 − 10) ÷ 4 = RM10', '2 baris 15 kerusi dan 3 baris 10 kerusi: 2 × 15 + 3 × 10 = 60'], 'Salah tertib = jawapan salah walaupun pengiraan betul.']
   ],
   q: [['24 ÷ 4 × 2 = ?', ['12', '3', '48', '6'], 0, 'Bahagi dan darab sama aras. Buat dari kiri.', '6 × 2 = 12'],
-      ['(50 − 10) ÷ 4 = ?', ['10', '47.5', '15', '40'], 0, 'Kurungan dahulu.', '40 ÷ 4 = 10'],
+      ['(50 − 10) ÷ 4 = ?', ['10', '47.5', '15', '40'], 0, 'Selesaikan dalam kurungan dahulu, kemudian bahagi.', '40 ÷ 4 = 10'],
       ['2 × 15 + 3 × 10 = ?', ['60', '330', '450', '75'], 0, 'Darab dahulu, kemudian tambah.', '30 + 30 = 60'],
       ['50 − 20 + 5 = ?', ['35', '25', '45', '15'], 0, 'Tolak dan tambah dari kiri.', '30 + 5 = 35']]
 });

@@ -30,7 +30,7 @@ X(5, 'en', 2, {
     ['much and many', 'many + countable, much + uncountable.', ['How many pencils do you have?', 'How much sugar do we need?', 'a lot of works with both']]
   ],
   q: [['How ___ money do you have?', ['much', 'many'], 0, 'Money is uncountable.', 'much'],
-      ['There aren’t ___ eggs left.', ['any', 'some', 'many a', 'much'], 0, 'Negative sentence.', 'any'],
+      ['There aren’t ___ eggs left.', ['any', 'some', 'many a', 'much'], 0, 'This is a negative sentence. Use the word for negatives and questions.', 'any'],
       ['Which noun is uncountable?', ['rice', 'apple', 'book', 'egg'], 0, 'You cannot count it one by one.', 'rice']]
 });
 
@@ -41,9 +41,9 @@ X(5, 'en', 3, {
     ['on', 'Days and dates.', ['on Friday', 'on 31 August', 'on my birthday']],
     ['in', 'Months, years, seasons, parts of the day.', ['in July', 'in 2027', 'in the morning']]
   ],
-  q: [['Merdeka Day is ___ 31 August.', ['on', 'in', 'at'], 0, 'A date.', 'on'],
+  q: [['Merdeka Day is ___ 31 August.', ['on', 'in', 'at'], 0, '31 August is a date. Which word goes with dates?', 'on'],
       ['I wake up ___ six o’clock.', ['at', 'on', 'in'], 0, 'A clock time.', 'at'],
-      ['We moved here ___ 2025.', ['in', 'on', 'at'], 0, 'A year.', 'in']]
+      ['We moved here ___ 2025.', ['in', 'on', 'at'], 0, '2025 is a year. Which word goes with years?', 'in']]
 });
 
 X(5, 'en', 4, {
@@ -53,7 +53,7 @@ X(5, 'en', 4, {
     ['Adjectives and pronouns', 'my → mine, your → yours, her → hers, our → ours, their → theirs.', ['This is my pen. It’s mine.', 'Is this your cap? Is it yours?', 'Their house is big. Theirs is big.']]
   ],
   q: [['The toilet for girls is the ___ toilet.', ['girls’', 'girl’s', 'girls', 'girles'], 0, 'Many girls own it.', 'girls’'],
-      ['This bag belongs to them. It is ___.', ['theirs', 'their', 'them', 'they'], 0, 'Possessive pronoun.', 'theirs']]
+      ['This bag belongs to them. It is ___.', ['theirs', 'their', 'them', 'they'], 0, 'Use the word that means "belongs to them".', 'theirs']]
 });
 
 X(5, 'en', 5, {
@@ -73,7 +73,7 @@ X(5, 'en', 6, {
     ['Adverbs', 'Describe how actions happen.', ['The waves rolled gently.', 'Children laughed loudly.', 'The sun set slowly.']]
   ],
   q: [['Which word is an adverb?', ['gently', 'gentle', 'gentleness', 'gent'], 0, 'Many adverbs end in -ly.', 'gently'],
-      ['"I can smell grilled fish." uses the sense of…', ['smell', 'sight', 'touch', 'hearing'], 0, 'The nose.', 'smell']]
+      ['"I can smell grilled fish." uses the sense of…', ['smell', 'sight', 'touch', 'hearing'], 0, 'We smell with our nose.', 'smell']]
 });
 
 X(5, 'en', 7, {

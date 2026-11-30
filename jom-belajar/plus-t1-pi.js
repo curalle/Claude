@@ -25,7 +25,7 @@ X(1, 'pi', 1, {
     ['Adab membaca', 'Baca dengan sopan.', ['Dalam keadaan suci', 'Baca perlahan dan jelas', 'Dengar dengan teliti bila orang lain membaca']]
   ],
   q: [['Al-Fatihah mengajar kita memohon…', ['jalan yang lurus', 'mainan baharu', 'cuti panjang', 'wang'], 0, 'Petunjuk daripada Allah.', 'Jalan yang lurus.'],
-      ['Al-Fatihah dibaca dalam setiap…', ['rakaat solat', 'kelas', 'permainan', 'perjalanan'], 0, 'Dalam solat.', 'Rakaat solat.']]
+      ['Al-Fatihah dibaca dalam setiap…', ['rakaat solat', 'kelas', 'permainan', 'perjalanan'], 0, 'Al-Fatihah ialah rukun dalam setiap rakaat solat.', 'Rakaat solat.']]
 });
 
 X(1, 'pi', 2, {
@@ -55,7 +55,7 @@ X(1, 'pi', 4, {
     ['Nikmat untuk kita', 'Allah beri pelbagai nikmat.', ['Air untuk minum 💧', 'Makanan yang sedap', 'Keluarga yang menyayangi', 'Badan yang sihat']],
     ['Cara bersyukur', 'Tunjukkan terima kasih kepada Allah.', ['Ucap Alhamdulillah', 'Tidak membazir makanan', 'Menjaga alam sekitar', 'Solat dan berdoa']]
   ],
-  q: [['Cara bersyukur kepada Allah ialah…', ['tidak membazir makanan', 'membuang makanan', 'merosakkan pokok', 'membuang sampah merata-rata'], 0, 'Menghargai nikmat.', 'Tidak membazir makanan.'],
+  q: [['Cara bersyukur kepada Allah ialah…', ['tidak membazir makanan', 'membuang makanan', 'merosakkan pokok', 'membuang sampah merata-rata'], 0, 'Bersyukur bermaksud menghargai nikmat dan tidak membazir.', 'Tidak membazir makanan.'],
       ['Siapakah yang mencipta laut dan gunung?', ['Allah', 'manusia', 'robot', 'tiada siapa'], 0, 'Pencipta seluruh alam.', 'Allah.']]
 });
 

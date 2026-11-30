@@ -37,7 +37,7 @@ X(6, 'sc', 2, {
   ],
   q: [['Ikan badut dan anemon laut menunjukkan…||Clownfish and sea anemone show…', ['mutualisme||mutualism', 'parasitisme||parasitism', 'persaingan||competition'], 0, 'Kedua-duanya mendapat faedah.||Both benefit.', 'Mutualisme.||Mutualism.'],
       ['Orkid tumbuh pada batang pokok tanpa merosakkannya. Ini ialah…||An orchid grows on a tree trunk without harming it. This is…', ['komensalisme||commensalism', 'parasitisme||parasitism', 'mutualisme||mutualism'], 0, 'Pokok tidak untung, tidak rugi.||The tree neither gains nor loses.', 'Komensalisme.||Commensalism.'],
-      ['Nyamuk menghisap darah manusia. Ini ialah…||A mosquito sucks human blood. This is…', ['parasitisme||parasitism', 'mutualisme||mutualism', 'komensalisme||commensalism'], 0, 'Manusia dirugikan.||The human is harmed.', 'Parasitisme.||Parasitism.']]
+      ['Nyamuk menghisap darah manusia. Ini ialah…||A mosquito sucks human blood. This is…', ['parasitisme||parasitism', 'mutualisme||mutualism', 'komensalisme||commensalism'], 0, 'Nyamuk mendapat makanan, manusia dirugikan.||The mosquito gets food; the human is harmed.', 'Parasitisme.||Parasitism.']]
 });
 
 X(6, 'sc', 3, {

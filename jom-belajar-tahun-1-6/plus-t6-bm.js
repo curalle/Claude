@@ -47,7 +47,7 @@ X(6, 'bm', 3, {
     ['Apitan kata kerja pasif', 'Digunakan dalam ayat pasif.', ['di-…-kan: dibersihkan, dihantarkan', 'di-…-i: dihadiri, disayangi'], '-kan biasanya untuk benda; -i untuk tempat atau orang.']
   ],
   q: [['Majlis itu ___ oleh ramai tetamu.', ['dihadiri', 'dihadirkan', 'menghadiri', 'kehadiran'], 0, 'Ayat pasif. Hadir di suatu tempat menggunakan -i.', 'Dihadiri.'],
-      ['per + satu + an = ?', ['persatuan', 'pesatuan', 'kesatuan', 'penyatuan'], 0, 'Apitan per-…-an.', 'Persatuan.'],
+      ['per + satu + an = ?', ['persatuan', 'pesatuan', 'kesatuan', 'penyatuan'], 0, 'Gunakan imbuhan apitan per-…-an pada kata dasar.', 'Persatuan.'],
       ['Murid-murid ___ tangan dengan guru.', ['bersalaman', 'menyalam', 'disalamkan', 'kesalaman'], 0, 'Perbuatan saling melakukan sesuatu.', 'Bersalaman.']]
 });
 
@@ -71,7 +71,7 @@ X(6, 'bm', 5, {
   ],
   q: [['"Buku ___ dibeli oleh ibu sangat menarik."', ['yang', 'dan', 'atau', 'lalu'], 0, 'Kata hubung pancangan relatif.', 'yang'],
       ['"Adik menangis ___ tertidur." (berturutan)', ['lalu', 'tetapi', 'atau', 'supaya'], 0, 'Perbuatan berlaku satu selepas satu.', 'lalu'],
-      ['"Kami belajar ___ berjaya."', ['supaya', 'tetapi', 'atau', 'dan'], 0, 'Menunjukkan tujuan.', 'supaya']]
+      ['"Kami belajar ___ berjaya."', ['supaya', 'tetapi', 'atau', 'dan'], 0, 'Mereka belajar dengan tujuan untuk berjaya.', 'supaya']]
 });
 
 X(6, 'bm', 6, {
@@ -95,7 +95,7 @@ X(6, 'bm', 7, {
     ['Sajak', 'Puisi moden yang bebas, tiada rima tetap.', ['Bertema kasih ibu, alam, tanah air', 'Dibaca dengan penghayatan', 'Ada rangkap dan baris']]
   ],
   q: [['Dalam pantun "Buah cempedak di luar pagar", baris maksudnya ialah…', ['Saya budak baru belajar, kalau salah tolong tunjukkan', 'Buah cempedak di luar pagar, ambil galah tolong jolokkan', 'Buah cempedak di luar pagar', 'Ambil galah tolong jolokkan'], 0, 'Baris 3 dan 4.', 'Saya budak baru belajar…'],
-      ['Puisi moden yang tidak mempunyai rima tetap ialah…', ['sajak', 'pantun', 'syair', 'gurindam'], 0, 'Lebih bebas.', 'Sajak.']]
+      ['Puisi moden yang tidak mempunyai rima tetap ialah…', ['sajak', 'pantun', 'syair', 'gurindam'], 0, 'Puisi moden ini lebih bebas daripada pantun dan syair.', 'Sajak.']]
 });
 
 X(6, 'bm', 8, {
@@ -106,8 +106,8 @@ X(6, 'bm', 8, {
     ['Karangan berformat', 'Ikut format yang betul.', ['Surat kiriman tidak rasmi: kepada kawan', 'Laporan: tajuk, tarikh, isi, nama pelapor', 'E-mel: kepada, perkara, isi, penutup']],
     ['Penanda wacana', 'Menghubungkan perenggan.', ['Pertama sekali, …', 'Selain itu, … / Di samping itu, …', 'Seterusnya, …', 'Akhir sekali, … / Kesimpulannya, …']]
   ],
-  q: [['Penanda wacana untuk isi kedua ialah…', ['Selain itu,', 'Pertama sekali,', 'Kesimpulannya,', 'Pada suatu hari,'], 0, 'Menambah isi.', 'Selain itu,'],
-      ['Bahagian cerita di mana masalah diselesaikan ialah…', ['peleraian', 'permulaan', 'klimaks', 'tajuk'], 0, 'Selepas klimaks.', 'Peleraian.'],
+  q: [['Penanda wacana untuk isi kedua ialah…', ['Selain itu,', 'Pertama sekali,', 'Kesimpulannya,', 'Pada suatu hari,'], 0, 'Penanda wacana ini menambah isi baharu.', 'Selain itu,'],
+      ['Bahagian cerita di mana masalah diselesaikan ialah…', ['peleraian', 'permulaan', 'klimaks', 'tajuk'], 0, 'Bahagian ini datang selepas klimaks, apabila masalah selesai.', 'Peleraian.'],
       ['Laporan mesti mengandungi…', ['tajuk, tarikh dan nama pelapor', 'pantun', 'dialog sahaja', 'gambar sahaja'], 0, 'Format rasmi laporan.', 'Tajuk, tarikh dan nama pelapor.']]
 });
 })();

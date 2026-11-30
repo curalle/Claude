@@ -93,7 +93,7 @@ X(4, 'en', 6, {
     ['Joining sentences', 'and (add), but (contrast), because (reason), so (result).', ['It was hot, so we went swimming.', 'I like tea but I don’t like coffee.', 'He was late because the bus broke down.']],
     ['A good paragraph', 'Topic sentence + 2–3 supporting sentences + ending.', ['My favourite animal is the cat.', 'Cats are soft and cute.', 'My cat Comel sleeps on my bed.', 'I love her very much.']]
   ],
-  q: [['Which sentence is correct?', ['My birthday is in March.', 'my birthday is in march.', 'My Birthday is in march.', 'my birthday is in March'], 0, 'Capital for the start and for months. Full stop at the end.', 'My birthday is in March.'],
+  q: [['Which sentence uses capital letters correctly?', ['My birthday is in March.', 'my birthday is in march.', 'My Birthday is in march.', 'my birthday is in March'], 0, 'Capital for the start and for months. Full stop at the end.', 'My birthday is in March.'],
       ['It was raining, ___ we stayed at home.', ['so', 'but', 'because', 'or'], 0, 'Staying home is the result.', 'so'],
       ['Which list uses commas correctly?', ['eggs, milk and bread', 'eggs milk, and, bread', 'eggs, milk, and, bread', 'eggs milk and bread,'], 0, 'Commas between items, "and" before the last one.', 'eggs, milk and bread']]
 });

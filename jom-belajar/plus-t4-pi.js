@@ -10,7 +10,7 @@ X(4, 'pi', 0, {
     ['Pengajaran', 'Teguh dengan akidah, tetapi tetap berbaik dengan semua orang.', ['Tidak ikut menyembah selain Allah', 'Hormat jiran berlainan agama', 'Tidak memaksa orang lain menganut agama'], 'Islam mengajar kita berbuat baik kepada semua manusia.']
   ],
   q: [['Surah Al-Kafirun diturunkan di…', ['Makkah', 'Madinah', 'Taif', 'Syam'], 0, 'Ia surah Makkiyyah.', 'Makkah.'],
-      ['Maksud ayat terakhir Surah Al-Kafirun ialah…', ['Bagimu agamamu, bagiku agamaku', 'Katakanlah, Dialah Allah Yang Esa', 'Segala puji bagi Allah', 'Demi masa'], 0, 'Ayat ke-6.', 'Bagimu agamamu, bagiku agamaku.'],
+      ['Maksud ayat terakhir Surah Al-Kafirun ialah…', ['Bagimu agamamu, bagiku agamaku', 'Katakanlah, Dialah Allah Yang Esa', 'Segala puji bagi Allah', 'Demi masa'], 0, 'Ayat terakhir Surah Al-Kafirun ialah ayat ke-6.', 'Bagimu agamamu, bagiku agamaku.'],
       ['Sikap yang betul kepada jiran berlainan agama ialah…', ['menghormati dan berbuat baik', 'memulaukan', 'mengejek', 'bergaduh'], 0, 'Islam mengajar berbuat baik kepada semua.', 'Menghormati dan berbuat baik.']]
 });
 

@@ -13,7 +13,7 @@ X(1, 'mt', 0, {
   q: [['Loncat 5: 5, 10, 15, ___', ['20', '16', '25', '18'], 0, 'Tambah 5 setiap kali.', '20'],
       ['57 = ? puluh 7 sa', ['5', '7', '57', '50'], 0, 'Digit kiri ialah puluh.', '5 puluh'],
       ['Yang manakah lebih kecil?', ['12', '21'], 0, 'Bandingkan digit puluh dahulu.', '12'],
-      ['Loncat 2: 2, 4, 6, ___', ['8', '7', '10', '9'], 0, 'Tambah 2.', '8']]
+      ['Loncat 2: 2, 4, 6, ___', ['8', '7', '10', '9'], 0, 'Setiap nombor bertambah 2. Tambah 2 kepada 6.', '8']]
 });
 
 X(1, 'mt', 1, {
@@ -37,7 +37,7 @@ X(1, 'mt', 2, {
     ['Cerita tolak', 'Kata "tinggal", "baki", "makan", "terbang" biasanya bermaksud tolak.', ['8 burung, 3 terbang. Tinggal 5.', '10 gula-gula, makan 4. Baki 6.']]
   ],
   q: [['Ada 8 🐦. 3 terbang. Tinggal…', ['5', '11', '3', '4'], 0, 'Burung yang terbang diambil keluar.', '8 − 3 = 5'],
-      ['10 − 10 = ?', ['0', '10', '20', '1'], 0, 'Ambil semua.', '0'],
+      ['10 − 10 = ?', ['0', '10', '20', '1'], 0, 'Jika semua diambil, tiada yang tinggal.', '0'],
       ['15 − 2 = ?', ['13', '17', '12', '14'], 0, 'Undur 2 langkah dari 15.', '13']]
 });
 
@@ -63,7 +63,7 @@ X(1, 'mt', 4, {
   ],
   q: [['Roti RM2. Bayar RM5. Baki…', ['RM3', 'RM7', 'RM2', 'RM5'], 0, 'Wang dibayar tolak harga.', 'RM3'],
       ['Pensel 50 sen + pemadam 50 sen = ?', ['RM1', '100 RM', '50 sen', 'RM50'], 0, '100 sen = RM1.', 'RM1'],
-      ['Duit kertas yang paling besar nilainya ialah…', ['RM100', 'RM50', 'RM10', 'RM1'], 0, 'Lihat nombornya.', 'RM100']]
+      ['Duit kertas yang paling besar nilainya ialah…', ['RM100', 'RM50', 'RM10', 'RM1'], 0, 'Bandingkan nombor yang tertulis pada setiap wang kertas.', 'RM100']]
 });
 
 X(1, 'mt', 5, {
@@ -87,7 +87,7 @@ X(1, 'mt', 6, {
   ],
   q: [['Yang manakah lebih tinggi?', ['🦒 zirafah', '🐱 kucing'], 0, 'Leher zirafah sangat panjang.', 'Zirafah.'],
       ['Meja diukur dengan jengkal: 6 jengkal. Jengkal ialah unit…', ['bukan piawai', 'piawai', 'masa', 'wang'], 0, 'Jengkal setiap orang berbeza.', 'Bukan piawai.'],
-      ['Yang manakah lebih berat?', ['🪨 batu', '🪶 bulu'], 0, 'Mana susah diangkat?', 'Batu.']]
+      ['Batu atau bulu: yang manakah lebih berat?', ['🪨 batu', '🪶 bulu'], 0, 'Mana susah diangkat?', 'Batu.']]
 });
 
 X(1, 'mt', 7, {
@@ -99,7 +99,7 @@ X(1, 'mt', 7, {
   ],
   q: [['📦 kotak kasut berbentuk…', ['kuboid', 'kubus', 'sfera', 'kon'], 0, 'Seperti kubus tetapi lebih panjang.', 'Kuboid.'],
       ['Pola: 🔺⚪🔺⚪🔺 … seterusnya?', ['⚪', '🔺', '⬜', '🟦'], 0, 'Dua bentuk berselang-seli.', '⚪'],
-      ['Segi empat sama ada berapa bucu?', ['4', '3', '0', '5'], 0, 'Kira sudutnya.', '4 bucu.']]
+      ['Segi empat sama ada berapa bucu?', ['4', '3', '0', '5'], 0, 'Bucu ialah sudut tajam. Kira semua sudut segi empat sama.', '4 bucu.']]
 });
 
 X(1, 'mt', 8, {
@@ -111,6 +111,6 @@ X(1, 'mt', 8, {
   ],
   q: [['🍌🍌 Berapa murid suka pisang?', ['2', '3', '1', '4'], 0, 'Kira gambar pisang.', '2 murid'],
       ['Epal 4, pisang 2, oren 3. Yang paling banyak ialah…', ['epal', 'pisang', 'oren'], 0, 'Cari nombor paling besar.', 'Epal'],
-      ['Epal 4, pisang 2, oren 3. Jumlah murid ialah…', ['9', '4', '7', '8'], 0, 'Tambah semua.', '4 + 2 + 3 = 9']]
+      ['Epal 4, pisang 2, oren 3. Jumlah murid ialah…', ['9', '4', '7', '8'], 0, 'Tambahkan bilangan epal, pisang dan oren.', '4 + 2 + 3 = 9']]
 });
 })();

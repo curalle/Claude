@@ -2240,7 +2240,7 @@ bm: [
   n: [['Kata majmuk', 'Dua kata dasar yang membawa satu maksud.', 'kapal terbang, rumah sakit'], ['Dieja terpisah', 'Kebanyakan kata majmuk ditulis terpisah.', 'meja tulis'], ['Dieja bercantum', 'Ada yang sudah mantap ditulis bercantum.', 'kakitangan, matahari, beritahu']],
   a: ['pairs', { it: [['kapal + terbang', 'kapal terbang'], ['mata + hari', 'matahari'], ['air + mata', 'air mata'], ['kaki + tangan', 'kakitangan']], h: ['Kata dasar', 'Kata majmuk'] }],
   q: [['Ejaan kata majmuk yang betul ialah…', ['matahari', 'mata hari', 'mata-hari', 'matah ari'], 0, 'Kata majmuk mantap ditulis bercantum.', 'Matahari.'],
-      ['Ejaan kata majmuk yang betul ialah…', ['kapal terbang', 'kapalterbang', 'kapal-terbang', 'kapalter bang'], 0, 'Kebanyakan kata majmuk dieja terpisah.', 'Kapal terbang.'],
+      ['Bagaimanakah ejaan kata majmuk bagi kapal yang terbang?', ['kapal terbang', 'kapalterbang', 'kapal-terbang', 'kapalter bang'], 0, 'Kebanyakan kata majmuk dieja terpisah.', 'Kapal terbang.'],
       ['"Air mata" ialah…', ['kata majmuk', 'kata ganda', 'kata tanya', 'kata sendi'], 0, 'Dua kata dasar dengan satu maksud.', 'Kata majmuk.']],
   p: [['kapal + terbang', 'kapal terbang'], ['mata + hari', 'matahari'], ['air + mata', 'air mata'], ['kaki + tangan', 'kakitangan']] },
 { t: 'Kata Pemeri: ialah dan adalah',
@@ -3011,7 +3011,7 @@ X(1, 'mt', 0, {
   q: [['Loncat 5: 5, 10, 15, ___', ['20', '16', '25', '18'], 0, 'Tambah 5 setiap kali.', '20'],
       ['57 = ? puluh 7 sa', ['5', '7', '57', '50'], 0, 'Digit kiri ialah puluh.', '5 puluh'],
       ['Yang manakah lebih kecil?', ['12', '21'], 0, 'Bandingkan digit puluh dahulu.', '12'],
-      ['Loncat 2: 2, 4, 6, ___', ['8', '7', '10', '9'], 0, 'Tambah 2.', '8']]
+      ['Loncat 2: 2, 4, 6, ___', ['8', '7', '10', '9'], 0, 'Setiap nombor bertambah 2. Tambah 2 kepada 6.', '8']]
 });
 
 X(1, 'mt', 1, {
@@ -3035,7 +3035,7 @@ X(1, 'mt', 2, {
     ['Cerita tolak', 'Kata "tinggal", "baki", "makan", "terbang" biasanya bermaksud tolak.', ['8 burung, 3 terbang. Tinggal 5.', '10 gula-gula, makan 4. Baki 6.']]
   ],
   q: [['Ada 8 🐦. 3 terbang. Tinggal…', ['5', '11', '3', '4'], 0, 'Burung yang terbang diambil keluar.', '8 − 3 = 5'],
-      ['10 − 10 = ?', ['0', '10', '20', '1'], 0, 'Ambil semua.', '0'],
+      ['10 − 10 = ?', ['0', '10', '20', '1'], 0, 'Jika semua diambil, tiada yang tinggal.', '0'],
       ['15 − 2 = ?', ['13', '17', '12', '14'], 0, 'Undur 2 langkah dari 15.', '13']]
 });
 
@@ -3061,7 +3061,7 @@ X(1, 'mt', 4, {
   ],
   q: [['Roti RM2. Bayar RM5. Baki…', ['RM3', 'RM7', 'RM2', 'RM5'], 0, 'Wang dibayar tolak harga.', 'RM3'],
       ['Pensel 50 sen + pemadam 50 sen = ?', ['RM1', '100 RM', '50 sen', 'RM50'], 0, '100 sen = RM1.', 'RM1'],
-      ['Duit kertas yang paling besar nilainya ialah…', ['RM100', 'RM50', 'RM10', 'RM1'], 0, 'Lihat nombornya.', 'RM100']]
+      ['Duit kertas yang paling besar nilainya ialah…', ['RM100', 'RM50', 'RM10', 'RM1'], 0, 'Bandingkan nombor yang tertulis pada setiap wang kertas.', 'RM100']]
 });
 
 X(1, 'mt', 5, {
@@ -3085,7 +3085,7 @@ X(1, 'mt', 6, {
   ],
   q: [['Yang manakah lebih tinggi?', ['🦒 zirafah', '🐱 kucing'], 0, 'Leher zirafah sangat panjang.', 'Zirafah.'],
       ['Meja diukur dengan jengkal: 6 jengkal. Jengkal ialah unit…', ['bukan piawai', 'piawai', 'masa', 'wang'], 0, 'Jengkal setiap orang berbeza.', 'Bukan piawai.'],
-      ['Yang manakah lebih berat?', ['🪨 batu', '🪶 bulu'], 0, 'Mana susah diangkat?', 'Batu.']]
+      ['Batu atau bulu: yang manakah lebih berat?', ['🪨 batu', '🪶 bulu'], 0, 'Mana susah diangkat?', 'Batu.']]
 });
 
 X(1, 'mt', 7, {
@@ -3097,7 +3097,7 @@ X(1, 'mt', 7, {
   ],
   q: [['📦 kotak kasut berbentuk…', ['kuboid', 'kubus', 'sfera', 'kon'], 0, 'Seperti kubus tetapi lebih panjang.', 'Kuboid.'],
       ['Pola: 🔺⚪🔺⚪🔺 … seterusnya?', ['⚪', '🔺', '⬜', '🟦'], 0, 'Dua bentuk berselang-seli.', '⚪'],
-      ['Segi empat sama ada berapa bucu?', ['4', '3', '0', '5'], 0, 'Kira sudutnya.', '4 bucu.']]
+      ['Segi empat sama ada berapa bucu?', ['4', '3', '0', '5'], 0, 'Bucu ialah sudut tajam. Kira semua sudut segi empat sama.', '4 bucu.']]
 });
 
 X(1, 'mt', 8, {
@@ -3109,7 +3109,7 @@ X(1, 'mt', 8, {
   ],
   q: [['🍌🍌 Berapa murid suka pisang?', ['2', '3', '1', '4'], 0, 'Kira gambar pisang.', '2 murid'],
       ['Epal 4, pisang 2, oren 3. Yang paling banyak ialah…', ['epal', 'pisang', 'oren'], 0, 'Cari nombor paling besar.', 'Epal'],
-      ['Epal 4, pisang 2, oren 3. Jumlah murid ialah…', ['9', '4', '7', '8'], 0, 'Tambah semua.', '4 + 2 + 3 = 9']]
+      ['Epal 4, pisang 2, oren 3. Jumlah murid ialah…', ['9', '4', '7', '8'], 0, 'Tambahkan bilangan epal, pisang dan oren.', '4 + 2 + 3 = 9']]
 });
 })();
 
@@ -3151,7 +3151,7 @@ X(1, 'am', 2, {
     ['Menjaga haiwan', 'Haiwan juga perlu kasih sayang.', ['Beri makan dan minum', 'Bersihkan tempat tinggal', 'Jangan pukul atau buli haiwan']]
   ],
   q: [['Lebah mengambil … daripada bunga.', ['madu (nektar)', 'daun', 'tanah', 'batu'], 0, 'Lebah menghasilkan madu.', 'Madu (nektar).'],
-      ['Cacing tinggal di dalam…', ['tanah', 'pokok', 'awan', 'sungai'], 0, 'Ia menggali.', 'Tanah.'],
+      ['Cacing tinggal di dalam…', ['tanah', 'pokok', 'awan', 'sungai'], 0, 'Cacing menggali dan tinggal di bawah permukaan.', 'Tanah.'],
       ['Cara menyayangi kucing ialah…', ['memberi makan dan minum', 'memukulnya', 'mengejarnya', 'menarik ekornya'], 0, 'Haiwan juga perlu dijaga.', 'Memberi makan dan minum.']]
 });
 
@@ -3163,8 +3163,8 @@ X(1, 'am', 3, {
     ['Eksperimen kacang hijau', 'Tanam kacang hijau atas kapas basah.', ['Hari 1: biji benih', 'Hari 3: akar kecil keluar', 'Hari 7: anak pokok 🌱']]
   ],
   q: [['Biji kacang hijau di atas kapas basah akan…', ['bercambah', 'menjadi batu', 'cair', 'terbang'], 0, 'Air membantu biji tumbuh.', 'Bercambah.'],
-      ['Bahagian yang memegang pokok tegak ialah…', ['batang', 'bunga', 'buah', 'daun'], 0, 'Seperti tiang.', 'Batang.'],
-      ['Tumbuhan memerlukan air, udara dan…', ['cahaya matahari', 'gula-gula', 'kegelapan', 'plastik'], 0, '☀️', 'Cahaya matahari.']]
+      ['Bahagian yang memegang pokok tegak ialah…', ['batang', 'bunga', 'buah', 'daun'], 0, 'Bahagian ini tegak seperti tiang yang memegang pokok.', 'Batang.'],
+      ['Tumbuhan memerlukan air, udara dan…', ['cahaya matahari', 'gula-gula', 'kegelapan', 'plastik'], 0, 'Tumbuhan perlu diletakkan di tempat yang cerah. ☀️', 'Cahaya matahari.']]
 });
 
 X(1, 'am', 4, {
@@ -3197,8 +3197,8 @@ X(1, 'am', 6, {
     ['Bunyi', 'Dengar dan bezakan.', ['Kuat: dram, loceng besar', 'Perlahan: bisikan, angin', 'Tinggi: wisel', 'Rendah: gendang besar']],
     ['Rentak', 'Ikut ketukan lagu.', ['Tepuk, tepuk, hentak', 'Jalan ikut irama', 'Main kompang mengikut rentak']]
   ],
-  q: [['Merah + biru = ?', ['ungu', 'hijau', 'jingga', 'coklat'], 0, '🟥 + 🟦', 'Ungu 🟪'],
-      ['Bunyi wisel ialah bunyi yang…', ['tinggi', 'rendah', 'senyap', 'tiada'], 0, 'Bunyinya nyaring.', 'Tinggi.'],
+  q: [['Merah + biru = ?', ['ungu', 'hijau', 'jingga', 'coklat'], 0, 'Bayangkan cat merah dicampur dengan cat biru. 🟥 + 🟦', 'Ungu 🟪'],
+      ['Bunyi wisel ialah bunyi yang…', ['tinggi', 'rendah', 'senyap', 'tiada'], 0, 'Wisel berbunyi nyaring, bukan berat dan dalam.', 'Tinggi.'],
       ['Alat muzik tradisional yang dipukul dengan tangan ialah…', ['kompang', 'seruling', 'gitar', 'biola'], 0, 'Dimainkan semasa majlis perkahwinan.', 'Kompang.']]
 });
 })();
@@ -3232,7 +3232,7 @@ X(1, 'pi', 1, {
     ['Adab membaca', 'Baca dengan sopan.', ['Dalam keadaan suci', 'Baca perlahan dan jelas', 'Dengar dengan teliti bila orang lain membaca']]
   ],
   q: [['Al-Fatihah mengajar kita memohon…', ['jalan yang lurus', 'mainan baharu', 'cuti panjang', 'wang'], 0, 'Petunjuk daripada Allah.', 'Jalan yang lurus.'],
-      ['Al-Fatihah dibaca dalam setiap…', ['rakaat solat', 'kelas', 'permainan', 'perjalanan'], 0, 'Dalam solat.', 'Rakaat solat.']]
+      ['Al-Fatihah dibaca dalam setiap…', ['rakaat solat', 'kelas', 'permainan', 'perjalanan'], 0, 'Al-Fatihah ialah rukun dalam setiap rakaat solat.', 'Rakaat solat.']]
 });
 
 X(1, 'pi', 2, {
@@ -3262,7 +3262,7 @@ X(1, 'pi', 4, {
     ['Nikmat untuk kita', 'Allah beri pelbagai nikmat.', ['Air untuk minum 💧', 'Makanan yang sedap', 'Keluarga yang menyayangi', 'Badan yang sihat']],
     ['Cara bersyukur', 'Tunjukkan terima kasih kepada Allah.', ['Ucap Alhamdulillah', 'Tidak membazir makanan', 'Menjaga alam sekitar', 'Solat dan berdoa']]
   ],
-  q: [['Cara bersyukur kepada Allah ialah…', ['tidak membazir makanan', 'membuang makanan', 'merosakkan pokok', 'membuang sampah merata-rata'], 0, 'Menghargai nikmat.', 'Tidak membazir makanan.'],
+  q: [['Cara bersyukur kepada Allah ialah…', ['tidak membazir makanan', 'membuang makanan', 'merosakkan pokok', 'membuang sampah merata-rata'], 0, 'Bersyukur bermaksud menghargai nikmat dan tidak membazir.', 'Tidak membazir makanan.'],
       ['Siapakah yang mencipta laut dan gunung?', ['Allah', 'manusia', 'robot', 'tiada siapa'], 0, 'Pencipta seluruh alam.', 'Allah.']]
 });
 
@@ -3311,6 +3311,505 @@ X(1, 'pi', 8, {
   q: [['"bu" dalam Jawi ditulis…', ['بو', 'با', 'بي', 'ب'], 0, 'Bunyi u ditulis dengan و.', 'بو'],
       ['Huruf ڽ dibaca…', ['nya', 'nga', 'ca', 'pa'], 0, 'Seperti huruf ن tetapi ada 3 titik di atas.', 'nya'],
       ['"ma" dalam Jawi ditulis…', ['ما', 'مو', 'مي', 'م'], 0, 'Bunyi a ditulis dengan ا.', 'ما']]
+});
+})();
+
+</script>
+<script>
+/* Tahun 2 (KSSR Semakan) — notes, varied examples and more questions for every subject. Sains strings: "BM||English". */
+(function () {
+const X = (...a) => (window.JBXQ = window.JBXQ || []).push(a);
+
+/* ---------- Bahasa Melayu ---------- */
+X(2, 'bm', 0, { sp: ['Membaca perkataan, frasa dan ayat dengan sebutan yang betul', 'Memahami ayat yang dibaca'],
+  nota: [['Membaca dengan lancar', 'Baca perkataan demi perkataan, kemudian seluruh ayat.', ['Ke-re-ta → kereta', 'Kereta merah itu laju.', 'Adik suka membaca buku cerita.']]],
+  q: [['se + ko + lah = ?', ['sekolah', 'kolahse', 'sekola', 'sekolha'], 0, 'Gabungkan suku kata mengikut urutan.', 'Sekolah.']] });
+X(2, 'bm', 1, { sp: ['Membezakan kata nama am dan kata nama khas', 'Menggunakan huruf besar untuk kata nama khas'],
+  nota: [['Lebih banyak contoh', 'Am dan khas.', ['negeri → Kedah', 'sungai → Sungai Muar', 'hari → Jumaat', 'kucing → Si Tompok']]],
+  q: [['Pilih nama sebuah negeri (kata nama khas).', ['Kedah', 'negeri', 'bandar', 'kampung'], 0, 'Nama khusus bermula dengan huruf besar.', 'Kedah.']] });
+X(2, 'bm', 2, { sp: ['Menggunakan kata ganti nama diri pertama, kedua dan ketiga'],
+  nota: [['Kita dan kami', 'Kita: termasuk orang yang dilawan bercakap. Kami: tidak termasuk.', ['"Mari kita bermain," kata Ali kepada Abu.', '"Kami sudah makan," kata Ali kepada cikgu.']]],
+  q: [['Ali berkata kepada Abu, "Mari ___ pergi ke kantin bersama-sama."', ['kita', 'kami', 'mereka', 'dia'], 0, 'Abu juga termasuk.', 'Kita.']] });
+X(2, 'bm', 3, { sp: ['Mengenal kata kerja dalam ayat', 'Menggunakan kata kerja yang sesuai'],
+  nota: [['Kata kerja harian', 'Perbuatan setiap hari.', ['bangun, mandi, makan', 'menulis, membaca, melukis', 'berlari, bermain, tidur']]],
+  q: [['Kakak ___ gambar bunga.', ['melukis', 'meja', 'merah', 'mereka'], 0, 'Apa yang kakak buat dengan gambar?', 'Melukis.']] });
+X(2, 'bm', 4, { sp: ['Mengenal kata adjektif warna, saiz, bentuk dan rasa'],
+  nota: [['Kata adjektif dalam ayat', 'Diletakkan selepas kata nama.', ['baju merah', 'rumah besar', 'bola bulat', 'buah manis']]],
+  q: [['Lengkapkan: Epal itu ___.', ['merah', 'berlari', 'meja', 'membaca'], 0, 'Kata adjektif warna.', 'Merah.']] });
+X(2, 'bm', 5, { sp: ['Menggunakan kata tanya siapa, apa, bila, di mana, mengapa, berapa'],
+  nota: [['Berapa', 'Bertanya tentang bilangan atau harga.', ['Berapakah umur kamu?', 'Berapakah harga buku ini?', 'Berapa orang adik kamu?']]],
+  q: [['___ harga pensel itu?', ['Berapakah', 'Siapakah', 'Di manakah', 'Bilakah'], 0, 'Bertanya tentang harga.', 'Berapakah.']] });
+X(2, 'bm', 6, { sp: ['Membentuk kata kerja dengan imbuhan awalan ber-'],
+  nota: [['Lebih banyak contoh ber-', 'ber- + kata dasar.', ['ber + kasut = berkasut', 'ber + sukan = bersukan', 'ber + nyanyi = bernyanyi']]],
+  q: [['ber + nyanyi = ?', ['bernyanyi', 'menyanyi', 'nyanyian', 'penyanyi'], 0, 'Imbuhan ber- di depan.', 'Bernyanyi.']] });
+X(2, 'bm', 7, { sp: ['Menulis ayat mudah dengan betul', 'Menggunakan huruf besar dan noktah'],
+  nota: [['Ayat berdasarkan gambar', 'Siapa + buat apa + di mana.', ['Ali bermain bola di padang.', 'Ibu memasak di dapur.', 'Kucing tidur di atas kerusi.']]],
+  q: [['Ayat manakah lengkap?', ['Ibu memasak di dapur.', 'Memasak di dapur.', 'Ibu di.', 'Dapur ibu.'], 0, 'Ada siapa dan buat apa.', 'Ibu memasak di dapur.']] });
+
+/* ---------- English ---------- */
+X(2, 'en', 0, { sp: ['Use am, is and are', 'Describe friends'], nota: [['Short forms', 'We often join words.', ['I am → I’m', 'He is → He’s', 'They are → They’re']]],
+  q: [['"She is" can be written as…', ['She’s', 'Shes', 'She’re', 'She’m'], 0, 'Replace "i" with an apostrophe.', 'She’s']] });
+X(2, 'en', 1, { sp: ['Name classroom objects', 'Use this, that, these and those'], nota: [['These and those', 'For many things.', ['These are my books. (near)', 'Those are your shoes. (far)']]],
+  q: [['___ are my pencils. (near, many)', ['These', 'This', 'That', 'Those'], 0, 'Many and near.', 'These']] });
+X(2, 'en', 2, { sp: ['Talk about likes and dislikes', 'Name healthy food'], nota: [['Asking about food', 'Use "Do you like…?"', ['Do you like rice? Yes, I do.', 'Do you like durian? No, I don’t.']]],
+  q: [['"Do you like bananas?" "Yes, I ___."', ['do', 'am', 'like', 'is'], 0, 'Answer with the same helper word used in the question.', 'do']] });
+X(2, 'en', 3, { sp: ['Use have and has to talk about toys and things'], nota: [['Questions with have', 'Do you have…? Does she have…?', ['Do you have a kite? Yes, I do.', 'Does he have a ball? Yes, he does.']]],
+  q: [['___ she have a doll?', ['Does', 'Do', 'Has', 'Is'], 0, 'She → Does.', 'Does']] });
+X(2, 'en', 4, { sp: ['Describe the weather', 'Choose clothes for the weather'], nota: [['What’s the weather like?', 'Ask and answer.', ['It’s hot and sunny.', 'It’s cold and rainy.', 'It’s windy today.']]],
+  q: [['It is hot and sunny. Wear a…', ['hat', 'raincoat', 'jacket', 'scarf'], 0, 'Protect your head from the sun.', 'hat']] });
+X(2, 'en', 5, { sp: ['Use can and can’t to talk about ability'], nota: [['What can you do?', 'Talk about yourself.', ['I can ride a bicycle.', 'I can’t swim yet.', 'My brother can sing.']]],
+  q: [['A cat ___ climb trees.', ['can', 'can’t'], 0, 'Cats are good climbers.', 'can']] });
+X(2, 'en', 6, { sp: ['Form plural nouns'], nota: [['More special plurals', 'Learn these.', ['tooth → teeth', 'woman → women', 'sheep → sheep', 'fish → fish']]],
+  q: [['One tooth, two…', ['teeth', 'tooths', 'toothes', 'teeths'], 0, 'A special word.', 'teeth']] });
+
+/* ---------- Matematik ---------- */
+X(2, 'mt', 0, { sp: ['Membaca dan menulis nombor hingga 1 000', 'Menentukan nilai tempat ratus, puluh, sa', 'Membundar kepada puluh dan ratus terdekat'],
+  nota: [['Nilai tempat', 'Ratus, puluh, sa.', ['408 = 4 ratus 0 puluh 8 sa', '650 = 6 ratus 5 puluh', '999 = nombor tiga digit terbesar']], ['Membundar', 'Puluh atau ratus terdekat.', ['67 ≈ 70', '243 ≈ 200', '350 ≈ 400']]],
+  q: [['Bundarkan 243 kepada ratus terdekat.', ['200', '300', '240', '250'], 0, 'Lihat digit puluh (4).', '200'], ['Nombor tiga digit terbesar ialah…', ['999', '1 000', '900', '100'], 0, 'Semua digit 9.', '999']] });
+X(2, 'mt', 1, { sp: ['Menambah dengan hasil tambah hingga 1 000', 'Menyelesaikan masalah tambah'], nota: [['Cerita tambah', 'Cari jumlah.', ['Ada 125 epal dan 230 oren. Jumlah 355 buah.', '400 + 350 = 750']]],
+  q: [['Ada 125 epal dan 230 oren. Jumlah buah…', ['355', '105', '345', '455'], 0, 'Jumlah bermaksud tambah epal dan oren.', '355']] });
+X(2, 'mt', 2, { sp: ['Menolak dalam lingkungan 1 000', 'Menyelesaikan masalah tolak'], nota: [['Cerita tolak', 'Cari baki atau beza.', ['Ada 500 kertas, 120 digunakan. Baki 380.', 'Beza 700 dan 450 ialah 250']]],
+  q: [['Ada 500 kertas. 120 digunakan. Baki…', ['380', '620', '400', '480'], 0, 'Gunakan tolak untuk mencari baki atau beza.', '380']] });
+X(2, 'mt', 3, { sp: ['Mendarab menggunakan sifir 2, 3, 4, 5 dan 10'], nota: [['Sifir', 'Kira lompat.', ['Sifir 2: 2, 4, 6, 8, 10', 'Sifir 5: 5, 10, 15, 20, 25', 'Sifir 10: 10, 20, 30, 40, 50']]],
+  q: [['4 × 5 = ?', ['20', '9', '45', '25'], 0, 'Kira lompat 5 empat kali.', '20'], ['3 × 10 = ?', ['30', '13', '300', '310'], 0, 'Darab dengan 10: tambah satu sifar di belakang nombor.', '30']] });
+X(2, 'mt', 4, { sp: ['Membahagi menggunakan sifir 2, 3, 4, 5 dan 10'], nota: [['Bahagi sama rata', 'Kongsi sama banyak.', ['10 gula-gula untuk 2 orang = 5 seorang', '12 ÷ 3 = 4', '20 ÷ 10 = 2']]],
+  q: [['12 ÷ 3 = ?', ['4', '3', '9', '36'], 0, '3 × ? = 12.', '4']] });
+X(2, 'mt', 5, { sp: ['Mengenal pecahan separuh, suku dan tiga suku', 'Menulis pecahan'], nota: [['Pecahan daripada kumpulan', 'Bahagi kumpulan sama rata.', ['Separuh daripada 8 = 4', 'Suku daripada 8 = 2', 'Tiga suku daripada 8 = 6']]],
+  q: [['Suku daripada 8 = ?', ['2', '4', '6', '8'], 0, 'Bahagi 8 kepada 4 sama banyak.', '2']] });
+X(2, 'mt', 6, { sp: ['Menambah dan menolak wang hingga RM100', 'Mengenal nilai syiling dan wang kertas'], nota: [['Kira wang', 'Tambah nilai syiling dan wang kertas.', ['RM10 + RM5 + RM1 = RM16', '50 sen + 20 sen + 10 sen = 80 sen', 'RM20 − RM12 = RM8']]],
+  q: [['50 sen + 20 sen + 10 sen = ?', ['80 sen', '70 sen', 'RM80', '90 sen'], 0, 'Tambah satu per satu.', '80 sen']] });
+X(2, 'mt', 7, { sp: ['Membaca waktu dalam jam dan minit', 'Mengetahui hari, minggu, bulan dan tahun'], nota: [['Bulan dan hari', 'Bilangan hari setiap bulan berbeza.', ['Januari: 31 hari', 'Februari: 28 atau 29 hari', 'April: 30 hari']]],
+  q: [['Bulan Februari ada … hari (tahun biasa).', ['28', '30', '31', '7'], 0, 'Bulan paling pendek.', '28 hari']] });
+X(2, 'mt', 8, { sp: ['Mengukur panjang (cm, m), jisim (kg, g) dan isi padu cecair (ℓ, mℓ)'], nota: [['Alat ukur', 'Pilih alat yang betul.', ['Pembaris: panjang pensel', 'Pita ukur: panjang meja', 'Penimbang: berat buah', 'Bikar: isi padu air']]],
+  q: [['Alat untuk mengukur berat buah ialah…', ['penimbang', 'pembaris', 'jam', 'bikar'], 0, 'Berat = jisim.', 'Penimbang.']] });
+X(2, 'mt', 9, { sp: ['Mengenal bentuk 2D dan 3D', 'Menyatakan muka, tepi dan bucu'], nota: [['Bentuk di sekeliling', 'Cari bentuk dalam rumah.', ['Pintu: segi empat tepat', 'Jam dinding: bulatan', 'Kotak susu: kuboid', 'Tin: silinder']]],
+  q: [['Jam dinding berbentuk…', ['bulatan', 'segi tiga', 'segi empat sama', 'kon'], 0, 'Lihat bentuk jam dinding: ia bulat tanpa bucu.', 'Bulatan.']] });
+X(2, 'mt', 10, { sp: ['Membaca dan membina piktograf'], nota: [['Membaca piktograf', 'Kira simbol.', ['Isnin: 📚📚📚 = 3 buku', 'Selasa: 📚📚📚📚📚 = 5 buku', 'Paling banyak: Selasa']]],
+  q: [['Isnin 📚📚📚, Selasa 📚📚📚📚📚. Beza…', ['2', '8', '3', '5'], 0, 'Gunakan tolak untuk mencari baki atau beza.', '2 buku']] });
+
+/* ---------- Sains (Dwibahasa) ---------- */
+X(2, 'sc', 0, { sp: ['Menggunakan deria untuk memerhati||Use senses to observe'], nota: [['Deria dan pemerhatian||Senses and observation', 'Gunakan deria yang selamat.||Use your senses safely.', ['Lihat warna daun||See the leaf colour', 'Dengar bunyi burung||Hear birdsong', 'Jangan rasa bahan yang tidak dikenali||Never taste unknown things']]],
+  q: [['Deria yang tidak selamat digunakan untuk bahan tidak dikenali ialah…||The unsafe sense for unknown substances is…', ['rasa||taste', 'lihat||sight', 'dengar||hearing'], 0, 'Bahan yang tidak dikenali mungkin beracun jika dirasa.||Unknown substances may be poisonous if tasted.', 'Rasa.||Taste.']] });
+X(2, 'sc', 1, { sp: ['Mematuhi peraturan bilik sains||Follow science room rules'], nota: [['Peraturan||Rules', 'Selamat sentiasa.||Always be safe.', ['Masuk dengan izin guru||Enter with permission', 'Jangan berlari||Do not run', 'Kemas selepas guna||Tidy up after use']]],
+  q: [['Selepas aktiviti, kita perlu…||After an activity we must…', ['mengemas meja||tidy the table', 'lari keluar||run out', 'tinggalkan sepah||leave a mess'], 0, 'Meja bersih untuk kelas seterusnya.||A clean table for the next class.', 'Mengemas meja.||Tidy the table.']] });
+X(2, 'sc', 2, { sp: ['Menyatakan peringkat tumbesaran manusia||State human growth stages', 'Menyatakan tanda-tanda membesar||State signs of growth'], nota: [['Tanda membesar||Signs of growth', 'Badan berubah.||The body changes.', ['Tinggi bertambah||Height increases', 'Berat bertambah||Weight increases', 'Gigi susu tanggal||Milk teeth fall out']]],
+  q: [['Gigi susu yang tanggal ialah tanda…||Milk teeth falling out is a sign of…', ['membesar||growing', 'sakit||illness', 'tua||old age'], 0, 'Gigi kekal akan tumbuh.||Adult teeth will grow.', 'Membesar.||Growing.']] });
+X(2, 'sc', 3, { sp: ['Menamakan bahagian badan haiwan||Name animal body parts', 'Mengenal penutup badan haiwan||Know animal body coverings'], nota: [['Bahagian badan||Body parts', 'Fungsi setiap bahagian.||Each part has a job.', ['Sirip: berenang||Fins: swimming', 'Sayap: terbang||Wings: flying', 'Kaki: berjalan dan melompat||Legs: walking and jumping', 'Paruh: makan||Beak: eating']]],
+  q: [['Burung makan menggunakan…||Birds eat using their…', ['paruh||beak', 'sirip||fins', 'ekor||tail'], 0, 'Bahagian keras di mulut burung.||The hard part of a bird’s mouth.', 'Paruh.||Beak.']] });
+X(2, 'sc', 4, { sp: ['Menamakan bahagian tumbuhan dan fungsinya||Name plant parts and their jobs'], nota: [['Bahagian yang kita makan||Parts we eat', 'Kita makan bahagian berbeza.||We eat different parts.', ['Akar: lobak merah||Root: carrot', 'Batang: tebu||Stem: sugar cane', 'Daun: bayam||Leaf: spinach', 'Buah: tomato||Fruit: tomato']]],
+  q: [['Lobak merah ialah bahagian … yang kita makan.||A carrot is the … we eat.', ['akar||root', 'daun||leaf', 'bunga||flower'], 0, 'Ia tumbuh di dalam tanah.||It grows in the soil.', 'Akar.||Root.']] });
+X(2, 'sc', 5, { sp: ['Menyatakan bahan yang ditarik magnet||State what magnets attract', 'Menyatakan kegunaan magnet||State uses of magnets'], nota: [['Kegunaan magnet||Uses of magnets', 'Magnet ada di sekeliling kita.||Magnets are all around us.', ['Pintu peti sejuk||Fridge doors', 'Kompas||Compasses', 'Penanda papan putih||Whiteboard magnets']]],
+  q: [['Kompas menggunakan…||A compass uses a…', ['magnet', 'bateri sahaja||only a battery', 'air||water'], 0, 'Jarumnya menunjuk utara.||Its needle points north.', 'Magnet.']] });
+X(2, 'sc', 6, { sp: ['Mengelaskan bahan menyerap air dan kalis air||Classify absorbent and waterproof materials'], nota: [['Kegunaan||Uses', 'Pilih bahan ikut kegunaan.||Choose materials by use.', ['Lap meja: kain menyerap||Table cloth: absorbent', 'Kasut hujan: getah kalis air||Rain boots: waterproof rubber', 'Lampin: menyerap||Nappy: absorbent']]],
+  q: [['Kasut hujan dibuat daripada getah kerana getah…||Rain boots are made of rubber because rubber is…', ['kalis air||waterproof', 'menyerap air||absorbent', 'lut sinar||transparent'], 0, 'Kaki kekal kering.||Feet stay dry.', 'Kalis air.||Waterproof.']] });
+X(2, 'sc', 7, { sp: ['Membezakan jenis tanah||Distinguish soil types', 'Menyatakan tanah yang sesuai untuk tumbuhan||State which soil suits plants'], nota: [['Isi tanah||What is in soil', 'Tanah mengandungi pelbagai bahan.||Soil contains many things.', ['Air||Water', 'Udara||Air', 'Hidupan seperti cacing||Living things like worms', 'Sisa daun reput||Rotten leaves']]],
+  q: [['Cacing tanah membantu kerana…||Earthworms help because they…', ['membuat ruang udara dalam tanah||make air spaces in soil', 'memakan pokok||eat plants', 'membuat tanah kering||dry the soil'], 0, 'Mereka menggali terowong kecil.||They dig tiny tunnels.', 'Membuat ruang udara.||Make air spaces.']] });
+
+/* ---------- Pendidikan Islam ---------- */
+X(2, 'pi', 0, { sp: ['Membaca dan menghafaz Surah An-Nas dan Al-Falaq'], nota: [['Amalan', 'Bila membaca.', ['Sebelum tidur', 'Selepas solat', 'Ketika takut']]],
+  q: [['Kita membaca Surah An-Nas ketika takut untuk…', ['memohon perlindungan Allah', 'bermain', 'makan', 'tidur sahaja'], 0, 'An-Nas ialah surah memohon perlindungan Allah.', 'Memohon perlindungan Allah.']] });
+X(2, 'pi', 1, { sp: ['Membaca huruf hijaiyah bersambung'], nota: [['Contoh bersambung', 'Huruf disambung dari kanan.', ['ب + ا + ب = باب', 'ق + ل + م = قلم']]],
+  q: [['Ke manakah arah tulisan huruf hijaiyah yang bersambung?', ['kanan ke kiri', 'kiri ke kanan'], 0, 'Arah tulisan Al-Quran.', 'Kanan ke kiri.']] });
+X(2, 'pi', 2, { sp: ['Menyatakan Allah Maha Esa', 'Menghayati keesaan Allah'], nota: [['Bukti keesaan Allah', 'Alam tersusun rapi.', ['Matahari terbit setiap hari', 'Hujan turun menghidupkan tanaman', 'Siang dan malam silih berganti']]],
+  q: [['Siang dan malam silih berganti menunjukkan…', ['kebesaran Allah', 'kebetulan', 'kuasa manusia', 'tiada sebab'], 0, 'Alam diatur oleh Allah.', 'Kebesaran Allah.']] });
+X(2, 'pi', 3, { sp: ['Menyebut nama 10 malaikat dan tugasnya'], nota: [['Malaikat Raqib dan Atid', 'Mencatat amalan.', ['Raqib: amalan baik (kanan)', 'Atid: amalan buruk (kiri)', 'Maka kita banyakkan amalan baik']]],
+  q: [['Malaikat Atid mencatat amalan…', ['buruk', 'baik', 'solat sahaja', 'puasa sahaja'], 0, 'Di sebelah kiri.', 'Buruk.']] });
+X(2, 'pi', 4, { sp: ['Menyatakan waktu solat fardu dan bilangan rakaat'], nota: [['Rakaat', 'Bilangan rakaat setiap solat.', ['Subuh 2', 'Zohor 4, Asar 4', 'Maghrib 3, Isyak 4']]],
+  q: [['Solat Isyak ada berapa rakaat?', ['4', '2', '3', '5'], 0, 'Solat waktu malam.', '4 rakaat.']] });
+X(2, 'pi', 5, { sp: ['Menyatakan maksud azan dan iqamah', 'Mengamalkan adab mendengar azan'], nota: [['Menjawab azan', 'Ulang lafaz bilal.', ['Allahu Akbar → Allahu Akbar', 'Hayya ‘alas solah → La hawla wala quwwata illa billah', 'Baca doa selepas azan']]],
+  q: [['Apabila bilal melaungkan "Hayya ‘alas solah", kita menjawab…', ['La hawla wala quwwata illa billah', 'Allahu Akbar', 'Assalamualaikum', 'Alhamdulillah'], 0, 'Jawapan khas untuk seruan ini.', 'La hawla wala quwwata illa billah.']] });
+X(2, 'pi', 6, { sp: ['Menceritakan zaman kanak-kanak Nabi Muhammad SAW'], nota: [['Keberkatan', 'Kampung Halimah menjadi subur.', ['Kambing Halimah menjadi gemuk', 'Susu Halimah bertambah', 'Tanaman menjadi subur']]],
+  q: [['Semasa Nabi tinggal bersama Halimah, kampungnya menjadi…', ['subur dan berkat', 'kering', 'miskin', 'sunyi'], 0, 'Keberkatan kehadiran Nabi.', 'Subur dan berkat.']] });
+X(2, 'pi', 7, { sp: ['Mengamalkan adab belajar'], nota: [['Adab menuntut ilmu', 'Ilmu diberkati dengan adab.', ['Berdoa sebelum belajar', 'Menghormati guru', 'Menyiapkan kerja rumah', 'Menjaga buku']]],
+  q: [['Doa sebelum belajar ialah "Rabbi zidni…"', ['ilma', 'rizqa', 'naum', 'ta’am'], 0, 'Ilmu dalam bahasa Arab.', 'Rabbi zidni ilma.']] });
+X(2, 'pi', 8, { sp: ['Membaca dan menulis perkataan Jawi suku kata terbuka'], nota: [['Lebih banyak perkataan', 'Suku kata terbuka.', ['mata = مات', 'kaki = کاکي', 'roti = روتي']]],
+  q: [['"roti" dalam Jawi ialah…', ['روتي', 'رتي', 'روتا', 'روت'], 0, 'ro = رو, ti = تي', 'روتي']] });
+})();
+
+</script>
+<script>
+/* Tahun 3 Bahasa Melayu — deeper notes, varied examples, more questions. */
+(function () {
+const X = (...a) => (window.JBXQ = window.JBXQ || []).push(a);
+
+X(3, 'bm', 0, {
+  sp: ['Bercerita dengan urutan yang betul', 'Menggunakan sebutan dan intonasi yang sesuai'],
+  nota: [['Unsur cerita', 'Setiap cerita ada watak, tempat dan peristiwa.', ['Watak: Arnab dan Kura-kura', 'Tempat: di hutan', 'Peristiwa: berlumba lari']],
+          ['Intonasi', 'Suara berubah ikut perasaan.', ['Gembira: suara ceria', 'Sedih: suara perlahan', 'Terkejut: suara tinggi']]],
+  q: [['Dalam cerita "Arnab dan Kura-kura", watak ialah…', ['Arnab dan Kura-kura', 'hutan', 'perlumbaan', 'garisan penamat'], 0, 'Watak ialah siapa dalam cerita.', 'Arnab dan Kura-kura.']]
+});
+X(3, 'bm', 1, {
+  sp: ['Membaca dan memahami petikan', 'Menjawab soalan 5W1H'],
+  nota: [['Kata tanya', 'Setiap kata tanya mencari maklumat berbeza.', ['Siapa: orang', 'Apa: benda atau perbuatan', 'Bila: masa', 'Di mana: tempat', 'Mengapa: sebab', 'Bagaimana: cara']]],
+  q: [['"Bagaimanakah Ali pergi ke sekolah?" Jawapan yang sesuai ialah…', ['dengan berbasikal', 'pada pukul 7', 'di Ipoh', 'kerana lewat'], 0, 'Bagaimana bertanya tentang cara.', 'Dengan berbasikal.']]
+});
+X(3, 'bm', 2, {
+  sp: ['Menggunakan kata nama dengan penjodoh bilangan yang betul'],
+  nota: [['Penjodoh bilangan lain', 'Banyak lagi penjodoh bilangan.', ['sekeping kertas', 'sebutir telur', 'seikat sayur', 'sepucuk surat', 'sekuntum bunga']]],
+  ex: { 0: ['dua orang guru'], 1: ['tiga ekor ikan'], 2: ['sebuah kereta'] },
+  q: [['Se___ bunga.', ['kuntum', 'ekor', 'buah', 'batang'], 0, 'Penjodoh bilangan khas untuk bunga.', 'Sekuntum bunga.'], ['Se___ surat.', ['pucuk', 'helai', 'ekor', 'biji'], 0, 'Penjodoh khas untuk surat.', 'Sepucuk surat.'], ['Se___ telur.', ['butir', 'ekor', 'helai', 'kuntum'], 0, 'Untuk benda kecil bulat seperti telur.', 'Sebutir telur.']]
+});
+X(3, 'bm', 3, {
+  sp: ['Membentuk kata kerja dengan imbuhan meN- dan ber-', 'Membina ayat dengan kata kerja'],
+  nota: [['Bentuk meN-', 'Bergantung pada huruf pertama kata dasar.', ['me-: lukis → melukis, rasa → merasa', 'mem-: baca → membaca, pukul → memukul', 'men-: dengar → mendengar, tolong → menolong', 'meng-: ambil → mengambil, kira → mengira', 'meny-: sapu → menyapu']]],
+  q: [['meN + tolong = ?', ['menolong', 'mentolong', 'metolong', 'menyolong'], 0, 'Huruf t gugur.', 'Menolong.'], ['meN + lukis = ?', ['melukis', 'menlukis', 'memlukis', 'menglukis'], 0, 'Sebelum l, guna me-.', 'Melukis.']]
+});
+X(3, 'bm', 4, {
+  sp: ['Menggunakan kata adjektif pancaindera, ukuran dan sifat'],
+  nota: [['Kata adjektif pancaindera', 'Berdasarkan lima deria.', ['Lihat: cantik, terang', 'Dengar: bising, merdu', 'Hidu: wangi, busuk', 'Rasa: manis, pedas', 'Sentuh: kasar, lembut']]],
+  q: [['Suara penyanyi itu sangat ___.', ['merdu', 'pedas', 'kasar', 'busuk'], 0, 'Kata adjektif untuk bunyi yang sedap didengar.', 'Merdu.'], ['Sambal itu sangat ___.', ['pedas', 'merdu', 'lembut', 'terang'], 0, 'Cili membuatkan makanan terasa panas di lidah.', 'Pedas.']]
+});
+X(3, 'bm', 5, {
+  sp: ['Menggunakan kata sendi nama di, ke, dari, daripada, kepada'],
+  nota: [['dari dan daripada', 'dari: tempat dan masa. daripada: orang, benda, perbandingan.', ['Dia datang dari Johor.', 'Sekolah bermula dari pukul 7.30.', 'Surat daripada ibu.', 'Ali lebih tinggi daripada Abu.']]],
+  q: [['Ali lebih tinggi ___ Abu.', ['daripada', 'dari', 'di', 'ke'], 0, 'Kita membandingkan dua orang, jadi guna kata untuk perbandingan.', 'Daripada.'], ['Sekolah bermula ___ pukul 7.30 pagi.', ['dari', 'daripada', 'kepada', 'di'], 0, 'Kata sendi nama ini digunakan untuk tempat dan masa bermula.', 'Dari.']]
+});
+X(3, 'bm', 6, {
+  sp: ['Menggunakan kata hubung dan, atau, tetapi, kerana, sambil, lalu'],
+  nota: [['Lebih banyak kata hubung', 'Pilih ikut maksud.', ['sambil: dua perbuatan serentak', 'lalu: berturutan', 'kemudian: selepas itu']]],
+  q: [['Adik makan ___ menonton televisyen.', ['sambil', 'tetapi', 'atau', 'kerana'], 0, 'Dua perbuatan serentak.', 'Sambil.']]
+});
+X(3, 'bm', 7, {
+  sp: ['Memahami dan menggunakan simpulan bahasa'],
+  nota: [['Lebih banyak simpulan bahasa', 'Ingat maksudnya.', ['tangan terbuka: pemurah', 'kaki ayam: tidak berkasut', 'anak emas: anak kesayangan', 'kepala batu: degil', 'mata duitan: suka wang']]],
+  q: [['"Kaki ayam" bermaksud…', ['tidak berkasut', 'kaki yang kecil', 'berlari laju', 'suka makan ayam'], 0, 'Berjalan tanpa alas kaki.', 'Tidak berkasut.'], ['"Anak emas" bermaksud…', ['anak kesayangan', 'anak yang kaya', 'barang kemas', 'anak sulung'], 0, 'Anak yang paling disayangi.', 'Anak kesayangan.']]
+});
+X(3, 'bm', 8, {
+  sp: ['Menulis karangan pendek berdasarkan gambar dan tajuk'],
+  nota: [['Rangka karangan pendek', 'Tiga perenggan.', ['Pendahuluan: perkenalkan tajuk', 'Isi: ceritakan 2–3 perkara', 'Penutup: perasaan atau harapan']], ['Contoh', 'Tajuk: Kucing Saya', ['Saya ada seekor kucing bernama Comel.', 'Comel berbulu putih dan suka bermain bola.', 'Saya sangat sayang akan Comel.']]],
+  q: [['Perenggan terakhir karangan biasanya mengandungi…', ['perasaan atau harapan', 'tajuk', 'senarai nama', 'nombor halaman'], 0, 'Menamatkan karangan dengan baik.', 'Perasaan atau harapan.']]
+});
+})();
+
+</script>
+<script>
+/* Tahun 3 English — deeper notes, varied examples, more questions. */
+(function () {
+const X = (...a) => (window.JBXQ = window.JBXQ || []).push(a);
+
+X(3, 'en', 0, {
+  sp: ['Talk about daily routines', 'Use the present simple with times of the day'],
+  nota: [['Times of the day', 'Use in the morning, in the afternoon, in the evening, at night.', ['In the morning, I go to school.', 'In the afternoon, I have lunch.', 'At night, I sleep.']]],
+  q: [['___ night, I go to bed.', ['At', 'In', 'On'], 0, 'We say "at night".', 'At night']]
+});
+X(3, 'en', 1, {
+  sp: ['Name animals and their homes', 'Describe animals with adjectives'],
+  nota: [['More animal homes', 'Each animal has a home.', ['A spider lives in a web.', 'A horse lives in a stable.', 'A dog lives in a kennel.', 'An ant lives in an anthill.']]],
+  q: [['A spider lives in a…', ['web', 'nest', 'hive', 'stable'], 0, 'It spins it with silk.', 'web'], ['A horse lives in a…', ['stable', 'kennel', 'web', 'hive'], 0, 'A building on a farm.', 'stable']]
+});
+X(3, 'en', 2, {
+  sp: ['Ask about prices and buy things politely', 'Use numbers for money'],
+  nota: [['At the shop', 'Polite phrases.', ['Can I have a bottle of water, please?', 'How much is it? It’s RM1.50.', 'Here you are. Thank you!']]],
+  q: [['"How much is the pen?" "___"', ['It’s two ringgit.', 'It’s blue.', 'It’s mine.', 'It’s on the table.'], 0, 'Answer with a price.', 'It’s two ringgit.']]
+});
+X(3, 'en', 3, {
+  sp: ['Use the present continuous for actions happening now'],
+  nota: [['Spelling -ing', 'Some verbs change.', ['write → writing (drop e)', 'swim → swimming (double m)', 'play → playing (just add -ing)']]],
+  q: [['The spelling of swim + ing is…', ['swimming', 'swiming', 'swimeing', 'swimmming'], 0, 'Double the m.', 'swimming'], ['The spelling of write + ing is…', ['writing', 'writeing', 'writting', 'writng'], 0, 'Drop the e.', 'writing']]
+});
+X(3, 'en', 4, {
+  sp: ['Use there is and there are to describe places'],
+  nota: [['Describing a room', 'Use there is / there are with prepositions.', ['There is a bed next to the window.', 'There are two chairs in the kitchen.', 'Is there a fan? Yes, there is.']]],
+  q: [['"___ there a fan in the room?" "Yes, there is."', ['Is', 'Are', 'Am'], 0, 'One fan → is.', 'Is']]
+});
+X(3, 'en', 5, {
+  sp: ['Use was and were to talk about the past'],
+  nota: [['Questions with was / were', 'Put was or were first.', ['Were you at home yesterday?', 'Was it hot last week?', 'Where were they on Sunday?']]],
+  q: [['___ you at school yesterday?', ['Were', 'Was', 'Are'], 0, 'You → were (past).', 'Were']]
+});
+X(3, 'en', 6, {
+  sp: ['Ask and answer Wh- questions'],
+  nota: [['More question words', 'Why and How.', ['Why are you sad? Because I lost my pen.', 'How do you go to school? By bus.', 'Which colour do you like?']]],
+  q: [['___ do you go to school? By car.', ['How', 'Why', 'Who', 'When'], 0, 'Asking about the way.', 'How'], ['___ are you crying? Because I fell down.', ['Why', 'How', 'Where', 'What'], 0, 'Asking for a reason.', 'Why']]
+});
+X(3, 'en', 7, {
+  sp: ['Read short texts and find information', 'Write short sentences about a topic'],
+  nota: [['Writing about my pet', 'Answer these questions in sentences.', ['What is it? I have a cat.', 'What is its name? Its name is Comel.', 'What does it like? It likes fish.']]],
+  q: [['Which sentence tells us the pet’s name?', ['Its name is Comel.', 'I have a cat.', 'It likes fish.', 'It is white.'], 0, 'Look for "name".', 'Its name is Comel.']]
+});
+})();
+
+</script>
+<script>
+/* Tahun 3 Matematik — deeper notes, varied examples, more questions (KSSR Semakan DSKP topics). */
+(function () {
+const X = (...a) => (window.JBXQ = window.JBXQ || []).push(a);
+
+X(3, 'mt', 0, {
+  sp: ['Membaca, menyebut dan menulis nombor hingga 10 000', 'Menentukan nilai tempat dan nilai digit', 'Membanding, menyusun dan membundar nombor', 'Melengkapkan pola nombor'],
+  nota: [
+    ['Nilai tempat', 'Ribu, ratus, puluh, sa.', ['4 725: 4 ribu, 7 ratus, 2 puluh, 5 sa', '9 080: 9 ribu, 0 ratus, 8 puluh, 0 sa', '1 006: seribu enam']],
+    ['Membundar', 'Puluh atau ratus terdekat.', ['4 725 ≈ 4 730 (puluh)', '4 725 ≈ 4 700 (ratus)', '4 725 ≈ 5 000 (ribu)']],
+    ['Pola nombor', 'Tambah atau tolak nilai yang sama.', ['1 000, 2 000, 3 000', '5 500, 5 000, 4 500', '250, 500, 750, 1 000']]
+  ],
+  q: [['Tulis dalam angka: sembilan ribu lapan puluh', ['9 080', '9 800', '9 008', '980'], 0, 'Tiada ratus: tulis 0 di tempat ratus.', '9 080'],
+      ['Pola: 250, 500, 750, ___', ['1 000', '800', '900', '775'], 0, 'Setiap nombor bertambah 250.', '1 000'],
+      ['Bundarkan 4 725 kepada ratus terdekat.', ['4 700', '4 800', '4 730', '5 000'], 0, 'Lihat digit puluh (2).', '4 700']]
+});
+
+X(3, 'mt', 1, {
+  sp: ['Menambah hingga tiga nombor dengan hasil tambah hingga 10 000', 'Menolak nombor dalam lingkungan 10 000', 'Menyelesaikan operasi bergabung tambah dan tolak'],
+  nota: [
+    ['Tambah', 'Susun ikut nilai tempat, mula dari sa.', ['3 456 + 1 234 = 4 690', '2 999 + 1 = 3 000', '1 200 + 300 + 50 = 1 550']],
+    ['Tolak', 'Pinjam jika perlu.', ['5 000 − 1 = 4 999', '7 321 − 2 158 = 5 163', '1 000 − 250 = 750']],
+    ['Masalah harian', 'Kenal pasti kata kunci.', ['Ada 2 500 kerusi, 1 300 sudah disusun. Baki 1 200.', 'Kedai jual 1 450 dan 2 380 tin. Jumlah 3 830.']]
+  ],
+  q: [['5 000 − 1 = ?', ['4 999', '4 000', '5 001', '4 099'], 0, 'Satu kurang daripada 5 000.', '4 999'],
+      ['1 200 + 300 + 50 = ?', ['1 550', '1 500', '4 700', '1 250'], 0, 'Tambah satu per satu.', '1 550'],
+      ['Ada 2 500 kerusi. 1 300 sudah disusun. Berapa belum disusun?', ['1 200', '3 800', '1 300', '1 100'], 0, 'Untuk mencari baki, tolak yang sudah disusun daripada jumlah.', '1 200']]
+});
+
+X(3, 'mt', 2, {
+  sp: ['Mendarab nombor hingga empat digit dengan nombor satu digit', 'Mendarab dengan 10, 100 dan 1 000', 'Menghafal sifir 6, 7, 8 dan 9'],
+  nota: [
+    ['Sifir 6 hingga 9', 'Hafal sedikit setiap hari.', ['6 × 7 = 42', '7 × 8 = 56', '8 × 9 = 72', '9 × 9 = 81']],
+    ['Helah sifir 9', 'Jari ke-n dilipat: kiri = puluh, kanan = sa.', ['9 × 3: lipat jari ke-3 → 2 dan 7 = 27', '9 × 6 = 54', 'Digit jawapan sifir 9 sentiasa berjumlah 9']],
+    ['Darab dengan 10, 100, 1 000', 'Tambah sifar.', ['25 × 10 = 250', '25 × 100 = 2 500', '7 × 1 000 = 7 000']]
+  ],
+  q: [['8 × 9 = ?', ['72', '63', '81', '64'], 0, 'Sifir 9: 9, 18, 27, 36, 45, 54, 63, 72.', '72'],
+      ['25 × 100 = ?', ['2 500', '250', '25 000', '125'], 0, 'Tambah dua sifar.', '2 500'],
+      ['Jumlah digit jawapan 9 × 7 ialah…', ['9', '7', '16', '63'], 0, '9 × 7 = 63. Tambah 6 + 3.', '9']]
+});
+
+X(3, 'mt', 3, {
+  sp: ['Membahagi nombor hingga empat digit dengan nombor satu digit', 'Membahagi dengan 10, 100 dan 1 000', 'Mengenal baki'],
+  nota: [
+    ['Bahagi dan sifir', 'Bahagi ialah songsang darab.', ['56 ÷ 7 = 8 kerana 7 × 8 = 56', '81 ÷ 9 = 9', '48 ÷ 6 = 8']],
+    ['Baki', 'Bahagian yang tidak cukup untuk satu kumpulan lagi.', ['17 ÷ 4 = 4 baki 1', '25 ÷ 3 = 8 baki 1', '30 ÷ 7 = 4 baki 2']],
+    ['Bahagi dengan 10, 100, 1 000', 'Buang sifar.', ['3 400 ÷ 10 = 340', '3 400 ÷ 100 = 34', '7 000 ÷ 1 000 = 7']]
+  ],
+  q: [['25 ÷ 3 = ?', ['8 baki 1', '8', '7 baki 4', '9'], 0, '3 × 8 = 24. Berapa tinggal?', '8 baki 1'],
+      ['3 400 ÷ 100 = ?', ['34', '340', '3 400', '304'], 0, 'Buang dua sifar.', '34'],
+      ['56 ÷ 7 = ?', ['8', '7', '9', '6'], 0, '7 × ? = 56.', '8']]
+});
+
+X(3, 'mt', 4, {
+  sp: ['Mengenal pecahan wajar hingga penyebut 10', 'Menentukan pecahan setara', 'Membanding pecahan', 'Menambah dan menolak pecahan dengan penyebut sama'],
+  nota: [
+    ['Membaca pecahan', 'Pengangka/penyebut.', ['2/5: dua per lima', '7/10: tujuh per sepuluh', '1/8: satu per lapan']],
+    ['Pecahan setara', 'Sama nilai.', ['1/2 = 2/4 = 3/6 = 5/10', '1/3 = 2/6', '2/5 = 4/10']],
+    ['Tambah dan tolak', 'Penyebut sama: kira pengangka.', ['1/5 + 2/5 = 3/5', '7/10 − 3/10 = 4/10', '3/8 + 3/8 = 6/8']]
+  ],
+  q: [['7/10 − 3/10 = ?', ['4/10', '4/0', '10/10', '4/20'], 0, 'Penyebut sama, tolak pengangka.', '4/10'],
+      ['2/5 = ?/10', ['4', '2', '5', '10'], 0, 'Penyebut didarab 2.', '4/10'],
+      ['Antara 5/8 dan 3/8, yang manakah lebih besar?', ['5/8', '3/8'], 0, 'Penyebut sama: banding pengangka.', '5/8']]
+});
+
+X(3, 'mt', 5, {
+  sp: ['Mengenal perpuluhan satu tempat dan dua tempat', 'Menukar pecahan persepuluh dan perseratus kepada perpuluhan'],
+  nota: [
+    ['Persepuluh', 'Satu tempat selepas titik.', ['1/10 = 0.1', '4/10 = 0.4', '1 3/10 = 1.3']],
+    ['Perseratus', 'Dua tempat selepas titik.', ['1/100 = 0.01', '25/100 = 0.25', '50/100 = 0.50']],
+    ['Wang', 'Sen ditulis sebagai perseratus ringgit.', ['50 sen = RM0.50', 'RM2.05 = 2 ringgit 5 sen', 'RM10.90']]
+  ],
+  q: [['4/10 = ?', ['0.4', '0.04', '4.0', '40'], 0, 'Satu tempat perpuluhan.', '0.4'],
+      ['RM2.05 bermaksud…', ['2 ringgit 5 sen', '2 ringgit 50 sen', '25 ringgit', '205 ringgit'], 0, '05 ialah 5 sen.', '2 ringgit 5 sen'],
+      ['25/100 = ?', ['0.25', '2.5', '0.025', '25'], 0, 'Dua tempat perpuluhan.', '0.25']]
+});
+
+X(3, 'mt', 6, {
+  sp: ['Mengenal peratus sebagai per seratus', 'Menukar pecahan perseratus kepada peratus'],
+  nota: [
+    ['Peratus', 'Daripada 100.', ['25/100 = 25%', '100/100 = 100%', '7/100 = 7%']],
+    ['Peratus harian', 'Di mana kita melihat peratus?', ['Bateri telefon 50%', 'Diskaun 10%', 'Kehadiran 100%']]
+  ],
+  q: [['7/100 = ?%', ['7', '70', '0.7', '107'], 0, 'Peratus bermaksud per seratus. 7 daripada 100.', '7%'],
+      ['Kehadiran 100% bermaksud…', ['hadir setiap hari', 'tidak hadir', 'hadir separuh', 'hadir sekali'], 0, '100 daripada 100.', 'Hadir setiap hari.']]
+});
+
+X(3, 'mt', 7, {
+  sp: ['Menambah dan menolak wang hingga RM1 000', 'Mendarab dan membahagi wang', 'Menyelesaikan masalah membeli dan menyimpan'],
+  nota: [
+    ['Tambah dan tolak wang', 'Susun titik perpuluhan.', ['RM12.50 + RM7.30 = RM19.80', 'RM50 − RM23.40 = RM26.60', 'RM100 − RM0.50 = RM99.50']],
+    ['Darab dan bahagi wang', 'Sama seperti nombor bulat.', ['RM3.20 × 5 = RM16.00', 'RM12 ÷ 4 = RM3', 'RM9.60 ÷ 3 = RM3.20']],
+    ['Menyimpan', 'Rancang simpanan.', ['RM2 sehari, 5 hari = RM10', 'Simpan baki wang belanja', 'Gunakan tabung atau akaun bank']]
+  ],
+  q: [['RM3.20 × 5 = ?', ['RM16.00', 'RM15.20', 'RM8.20', 'RM16.20'], 0, 'RM3 × 5 = RM15, 20 sen × 5 = RM1.', 'RM16.00'],
+      ['RM50 − RM23.40 = ?', ['RM26.60', 'RM27.60', 'RM26.40', 'RM73.40'], 0, 'Tulis RM50 sebagai RM50.00.', 'RM26.60']]
+});
+
+X(3, 'mt', 8, {
+  sp: ['Membaca dan menulis waktu dalam jam dan minit', 'Menggunakan a.m. dan p.m.', 'Menukar unit masa', 'Menghitung tempoh masa'],
+  nota: [
+    ['Membaca jam', 'Setiap nombor pada jam = 5 minit.', ['Jarum panjang di 3 = 15 minit', 'Jarum panjang di 9 = 45 minit', '7.45: suku jam sebelum pukul 8']],
+    ['a.m. dan p.m.', 'a.m. sebelum tengah hari, p.m. selepas.', ['6.30 a.m.: bangun tidur', '1.00 p.m.: makan tengah hari', '9.00 p.m.: tidur']],
+    ['Tempoh', 'Kira dari mula hingga tamat.', ['8.00 a.m. hingga 11.00 a.m. = 3 jam', '2.15 p.m. hingga 2.45 p.m. = 30 minit']]
+  ],
+  q: [['Jarum panjang di nombor 9 bermaksud…', ['45 minit', '9 minit', '90 minit', '30 minit'], 0, '9 × 5 minit.', '45 minit'],
+      ['Makan tengah hari pada pukul 1.00…', ['p.m.', 'a.m.'], 0, 'Selepas tengah hari.', '1.00 p.m.'],
+      ['2.15 p.m. hingga 2.45 p.m. ialah…', ['30 minit', '15 minit', '45 minit', '1 jam'], 0, '45 − 15.', '30 minit']]
+});
+
+X(3, 'mt', 9, {
+  sp: ['Mengukur panjang (mm, cm, m)', 'Mengukur jisim (g, kg)', 'Mengukur isi padu cecair (mℓ, ℓ)', 'Menukar unit ukuran'],
+  nota: [
+    ['Memilih unit', 'Benda kecil: unit kecil. Benda besar: unit besar.', ['Panjang semut: mm', 'Panjang meja: cm', 'Jarak sekolah: km']],
+    ['Penukaran', 'Ingat nilai unit.', ['1 cm = 10 mm', '1 m = 100 cm', '1 kg = 1 000 g', '1 ℓ = 1 000 mℓ']]
+  ],
+  q: [['Unit yang sesuai untuk panjang semut ialah…', ['mm', 'km', 'm', 'kg'], 0, 'Semut sangat kecil.', 'mm'],
+      ['3 kg = ? g', ['3 000', '300', '30', '3 100'], 0, 'Darab 1 000.', '3 000 g']]
+});
+
+X(3, 'mt', 10, {
+  sp: ['Mengenal bentuk 2D dan 3D serta ciri-cirinya', 'Mengenal paksi simetri', 'Membina bentuk dan pola'],
+  nota: [
+    ['Ciri bentuk 3D', 'Muka, tepi dan bucu.', ['Kubus: 6 muka, 12 tepi, 8 bucu', 'Kuboid: 6 muka, 12 tepi, 8 bucu', 'Piramid tapak segi empat: 5 muka, 8 tepi, 5 bucu']],
+    ['Paksi simetri', 'Lipat dua, kedua-dua bahagian sama.', ['Segi empat sama: 4 paksi', 'Segi empat tepat: 2 paksi', 'Bulatan: banyak paksi', 'Huruf A: 1 paksi']]
+  ],
+  q: [['Piramid tapak segi empat mempunyai berapa bucu?', ['5', '4', '8', '6'], 0, '4 di tapak + 1 di puncak.', '5 bucu'],
+      ['Huruf A mempunyai berapa paksi simetri?', ['1', '2', '0', '4'], 0, 'Lipat menegak di tengah.', '1 paksi'],
+      ['Kuboid mempunyai berapa tepi?', ['12', '6', '8', '4'], 0, 'Sama seperti kubus.', '12 tepi']]
+});
+
+X(3, 'mt', 11, {
+  sp: ['Mengumpul dan menyusun data', 'Membina dan membaca piktograf dan carta palang', 'Menyelesaikan masalah data'],
+  nota: [
+    ['Piktograf berkunci', 'Satu simbol mewakili lebih daripada satu.', ['⭐ = 2 murid: ⭐⭐⭐ = 6 murid', '🍎 = 5 biji: 🍎🍎 = 10 biji']],
+    ['Carta palang', 'Baca skala dengan teliti.', ['Palang sampai 8 = 8 orang', 'Bandingkan palang untuk mencari beza']]
+  ],
+  q: [['🍎 = 5 biji. 🍎🍎🍎 = ? biji', ['15', '3', '8', '5'], 0, '3 simbol × 5.', '15 biji'],
+      ['Palang A sampai 8, palang B sampai 5. Beza ialah…', ['3', '13', '40', '5'], 0, 'Gunakan tolak untuk mencari baki atau beza.', '3']]
+});
+})();
+
+</script>
+<script>
+/* Tahun 3 Sains (Dwibahasa) — deeper notes, varied examples, more questions. Strings: "BM||English". */
+(function () {
+const X = (...a) => (window.JBXQ = window.JBXQ || []).push(a);
+
+X(3, 'sc', 0, {
+  sp: ['Memerhati, mengelas, mengukur dan meramal||Observe, classify, measure and predict', 'Berkomunikasi melalui jadual dan lukisan||Communicate with tables and drawings'],
+  nota: [
+    ['Kemahiran asas||Basic skills', 'Saintis menggunakan kemahiran ini.||Scientists use these skills.', ['Memerhati: guna deria||Observe: use your senses', 'Mengelas: kumpul ikut ciri||Classify: group by feature', 'Mengukur: guna alat||Measure: use tools', 'Meramal: jangka keputusan||Predict: guess the result']],
+    ['Merekod||Recording', 'Catat apa yang kita perhatikan.||Write down what we observe.', ['Jadual dua lajur||Two-column table', 'Lukisan berlabel||Labelled drawing', 'Carta palang||Bar chart']]
+  ],
+  q: [['Melukis gambar berlabel ialah cara…||Drawing a labelled picture is a way of…', ['berkomunikasi||communicating', 'mengukur||measuring', 'meramal||predicting'], 0, 'Lukisan berlabel membantu kita berkongsi maklumat.||A labelled drawing helps us share information.', 'Berkomunikasi.||Communicating.']]
+});
+
+X(3, 'sc', 1, {
+  sp: ['Mematuhi peraturan bilik sains||Follow science room rules'],
+  nota: [
+    ['Keselamatan||Safety', 'Ikut peraturan supaya selamat.||Follow the rules to stay safe.', ['Tunggu arahan guru||Wait for the teacher', 'Jangan bermain dengan api||Do not play with fire', 'Cuci tangan selepas aktiviti||Wash hands after activities']]
+  ],
+  q: [['Kita boleh bermain dengan api di makmal?||Can we play with fire in the lab?', ['Tidak||No', 'Boleh||Yes'], 0, 'Api sangat berbahaya.||Fire is very dangerous.', 'Tidak.||No.']]
+});
+
+X(3, 'sc', 2, {
+  sp: ['Menyatakan jenis dan fungsi gigi||Name types of teeth and their jobs', 'Menerangkan cara menjaga gigi||Explain how to care for teeth', 'Menyatakan kelas makanan dan makanan seimbang||Name food classes and a balanced diet'],
+  nota: [
+    ['Menjaga gigi||Caring for teeth', 'Gigi sihat membantu kita makan.||Healthy teeth help us eat.', ['Gosok gigi 2 kali sehari||Brush twice a day', 'Kurangkan gula-gula||Eat fewer sweets', 'Jumpa doktor gigi 2 kali setahun||See the dentist twice a year']],
+    ['Kelas makanan||Food classes', 'Setiap kelas ada fungsi.||Each class has a job.', ['Karbohidrat: tenaga (nasi, roti)||Carbohydrates: energy (rice, bread)', 'Protein: membina badan (ikan, telur)||Protein: body building (fish, eggs)', 'Vitamin dan mineral: kesihatan (sayur, buah)||Vitamins and minerals: health (vegetables, fruit)', 'Serat: pencernaan (sayur)||Fibre: digestion (vegetables)', 'Air: semua proses badan||Water: all body processes']],
+    ['Pinggan sihat||Healthy plate', 'Suku nasi, suku protein, separuh sayur dan buah.||Quarter rice, quarter protein, half vegetables and fruit.', ['Nasi + ikan + sayur + buah||Rice + fish + vegetables + fruit', 'Minum air kosong||Drink plain water']]
+  ],
+  q: [['Serat membantu…||Fibre helps…', ['pencernaan||digestion', 'tidur||sleep', 'penglihatan||eyesight'], 0, 'Banyak dalam sayur.||Plenty in vegetables.', 'Pencernaan.||Digestion.'],
+      ['Separuh pinggan sihat diisi dengan…||Half of a healthy plate should be…', ['sayur dan buah||vegetables and fruit', 'nasi||rice', 'gula-gula||sweets'], 0, 'Separuh pinggan diisi makanan berwarna-warni.||Half the plate is colourful food.', 'Sayur dan buah.||Vegetables and fruit.']]
+});
+
+X(3, 'sc', 3, {
+  sp: ['Menyatakan keperluan asas haiwan||State the basic needs of animals', 'Mengelaskan haiwan mengikut jenis makanan||Classify animals by what they eat'],
+  nota: [
+    ['Jenis pemakan||Types of eaters', 'Haiwan dikelaskan ikut makanan.||Animals are grouped by food.', ['Herbivor: makan tumbuhan (lembu, arnab)||Herbivores: eat plants (cow, rabbit)', 'Karnivor: makan haiwan (harimau, helang)||Carnivores: eat animals (tiger, eagle)', 'Omnivor: makan kedua-duanya (ayam, beruang)||Omnivores: eat both (chicken, bear)']],
+    ['Tempat perlindungan||Shelter', 'Tempat selamat untuk tidur dan menjaga anak.||A safe place to sleep and raise young.', ['Burung: sarang||Bird: nest', 'Arnab: liang||Rabbit: burrow', 'Lebah: sarang lebah||Bee: hive']]
+  ],
+  q: [['Ayam yang makan biji dan cacing ialah…||A chicken eating grain and worms is a…', ['omnivor||omnivore', 'herbivor||herbivore', 'karnivor||carnivore'], 0, 'Makan tumbuhan dan haiwan.||Eats plants and animals.', 'Omnivor.||Omnivore.'],
+      ['Arnab tinggal di dalam…||A rabbit lives in a…', ['liang||burrow', 'sarang lebah||hive', 'kolam||pond'], 0, 'Lubang di dalam tanah.||A hole in the ground.', 'Liang.||Burrow.']]
+});
+
+X(3, 'sc', 4, {
+  sp: ['Menyatakan keperluan asas tumbuhan||State the basic needs of plants', 'Menjalankan eksperimen keperluan tumbuhan||Experiment on plant needs'],
+  nota: [
+    ['Eksperimen||Experiment', 'Bandingkan dua pokok.||Compare two plants.', ['Pokok A disiram, pokok B tidak: B layu||A is watered, B is not: B wilts', 'Pokok A di tempat cerah, B dalam almari: B pucat||A in light, B in a cupboard: B turns pale']]
+  ],
+  q: [['Pokok dalam almari gelap menjadi pucat kerana kekurangan…||A plant in a dark cupboard turns pale because it lacks…', ['cahaya||light', 'air||water', 'tanah||soil'], 0, 'Almari tiada tingkap.||A cupboard has no window.', 'Cahaya.||Light.']]
+});
+
+X(3, 'sc', 5, {
+  sp: ['Menyatakan cahaya bergerak lurus||State that light travels straight', 'Menerangkan pembentukan bayang-bayang||Explain how shadows form', 'Menyatakan faktor yang mengubah saiz bayang||State what changes shadow size'],
+  nota: [
+    ['Objek lut sinar, lut cahaya, legap||Transparent, translucent, opaque', 'Bagaimana cahaya melalui objek.||How light passes through objects.', ['Lut sinar: kaca jernih||Transparent: clear glass', 'Lut cahaya: kertas minyak||Translucent: tracing paper', 'Legap: kayu, buku||Opaque: wood, book']],
+    ['Saiz bayang||Shadow size', 'Bergantung pada jarak dari sumber cahaya.||Depends on distance from the light.', ['Dekat lampu: bayang besar||Near the lamp: big shadow', 'Jauh dari lampu: bayang kecil||Far from the lamp: small shadow', 'Pagi dan petang: bayang panjang||Morning and evening: long shadows']]
+  ],
+  q: [['Kaca jernih ialah objek…||Clear glass is…', ['lut sinar||transparent', 'legap||opaque', 'lut cahaya||translucent'], 0, 'Kita boleh nampak dengan jelas melaluinya.||We can see clearly through it.', 'Lut sinar.||Transparent.'],
+      ['Objek digerakkan lebih dekat ke lampu. Bayangnya menjadi…||An object moves closer to the lamp. Its shadow becomes…', ['lebih besar||bigger', 'lebih kecil||smaller', 'hilang||gone'], 0, 'Lebih banyak cahaya dihalang.||More light is blocked.', 'Lebih besar.||Bigger.']]
+});
+
+X(3, 'sc', 6, {
+  sp: ['Mengenal pasti sifat bahan||Identify properties of materials', 'Memilih bahan yang sesuai untuk kegunaan||Choose materials for a purpose'],
+  nota: [
+    ['Sifat bahan||Properties', 'Setiap bahan ada sifat tersendiri.||Each material has its own properties.', ['Kalis air: plastik, getah||Waterproof: plastic, rubber', 'Menyerap: kain, span||Absorbent: cloth, sponge', 'Kuat: besi, kayu||Strong: iron, wood', 'Lentur: getah, plastik nipis||Flexible: rubber, thin plastic']],
+    ['Memilih bahan||Choosing materials', 'Pilih ikut kegunaan.||Choose by use.', ['Payung: kalis air||Umbrella: waterproof', 'Tuala: menyerap||Towel: absorbent', 'Tingkap: lut sinar||Window: transparent', 'Kerusi: kuat||Chair: strong']]
+  ],
+  q: [['Tuala dibuat daripada kain kerana kain…||Towels are made of cloth because cloth is…', ['menyerap air||absorbent', 'kalis air||waterproof', 'lut sinar||transparent'], 0, 'Tuala mengeringkan badan.||A towel dries your body.', 'Menyerap air.||Absorbent.'],
+      ['Bahan yang sesuai untuk payung ialah…||A good material for an umbrella is…', ['plastik kalis air||waterproof plastic', 'kertas||paper', 'span||sponge'], 0, 'Air tidak boleh menembusinya.||Water must not get through.', 'Plastik kalis air.||Waterproof plastic.']]
+});
+
+X(3, 'sc', 7, {
+  sp: ['Membezakan bahan larut dan tidak larut||Distinguish soluble and insoluble substances', 'Menyatakan faktor yang mempengaruhi kadar melarut||State factors affecting how fast things dissolve'],
+  nota: [
+    ['Faktor melarut||Dissolving factors', 'Gula larut lebih cepat apabila…||Sugar dissolves faster when…', ['dikacau||stirred', 'air panas||the water is hot', 'butiran lebih halus||the grains are smaller']],
+    ['Memisahkan campuran||Separating mixtures', 'Guna cara yang sesuai.||Use the right method.', ['Pasir dan air: penapisan||Sand and water: filtering', 'Paku dan pasir: magnet||Nails and sand: a magnet', 'Garam dari air laut: penyejatan||Salt from sea water: evaporation']]
+  ],
+  q: [['Gula larut lebih cepat dalam air…||Sugar dissolves faster in…', ['panas||hot water', 'sejuk||cold water', 'berais||icy water'], 0, 'Haba membantu gula larut lebih cepat.||Heat helps sugar dissolve faster.', 'Panas.||Hot water.'],
+      ['Cara memisahkan pasir daripada air ialah…||To separate sand from water we use…', ['penapisan||filtering', 'magnet||a magnet', 'mengacau||stirring'], 0, 'Guna kertas turas.||Use filter paper.', 'Penapisan.||Filtering.']]
+});
+
+X(3, 'sc', 8, {
+  sp: ['Menerangkan kejadian siang dan malam||Explain day and night', 'Menyatakan arah matahari terbit dan terbenam||State where the Sun rises and sets'],
+  nota: [
+    ['Siang dan malam||Day and night', 'Bumi berputar pada paksinya dari barat ke timur.||Earth spins on its axis from west to east.', ['Satu putaran = 24 jam||One turn = 24 hours', 'Menghadap Matahari: siang||Facing the Sun: day', 'Membelakangi Matahari: malam||Facing away: night']],
+    ['Arah Matahari||The Sun’s path', 'Matahari kelihatan bergerak di langit.||The Sun seems to move across the sky.', ['Terbit di timur||Rises in the east', 'Tegak di atas kepala pada tengah hari||Overhead at noon', 'Terbenam di barat||Sets in the west']]
+  ],
+  q: [['Matahari terbit di sebelah…||The Sun rises in the…', ['timur||east', 'barat||west', 'utara||north'], 0, 'Waktu Subuh langit cerah di sebelah ini.||At dawn the sky brightens on this side.', 'Timur.||East.'],
+      ['Matahari terbenam di sebelah…||The Sun sets in the…', ['barat||west', 'timur||east', 'selatan||south'], 0, 'Matahari terbenam pada waktu Maghrib.||The Sun sets at Maghrib time.', 'Barat.||West.']]
+});
+})();
+
+</script>
+<script>
+/* Tahun 3 Pendidikan Islam — deeper notes, varied examples, more questions. No images of living beings. */
+(function () {
+const X = (...a) => (window.JBXQ = window.JBXQ || []).push(a);
+
+X(3, 'pi', 0, {
+  sp: ['Membaca dan menghafaz Surah Al-Ikhlas', 'Memahami maksud dan kelebihan surah'],
+  nota: [['Bila membaca', 'Al-Ikhlas sering dibaca.', ['Dalam solat', 'Selepas solat bersama Al-Falaq dan An-Nas', 'Sebelum tidur']]],
+  q: [['Al-Ikhlas sering dibaca bersama Al-Falaq dan…', ['An-Nas', 'Al-Fatihah', 'Al-Kahfi', 'Yasin'], 0, 'Tiga surah perlindungan di hujung Al-Quran.', 'An-Nas.']]
+});
+X(3, 'pi', 1, {
+  sp: ['Mengenal tanda baris fathah, kasrah, dammah, sukun, syaddah dan tanwin'],
+  nota: [['Tanwin', 'Baris dua: bunyi "n" di hujung.', ['بً = ban', 'بٍ = bin', 'بٌ = bun']], ['Syaddah', 'Huruf dibaca dua kali (berganda).', ['رَبَّ = rabba', 'إِنَّ = inna']]],
+  q: [['بٍ dibaca…', ['bin', 'ban', 'bun', 'bi'], 0, 'Baris dua di bawah.', 'bin'], ['Tanda syaddah menyebabkan huruf dibaca…', ['berganda', 'mati', 'panjang 6 harakat', 'senyap'], 0, 'Seperti dua huruf yang sama.', 'Berganda.']]
+});
+X(3, 'pi', 2, {
+  sp: ['Menyatakan maksud beriman kepada rasul', 'Menyebut nama rasul Ulul Azmi', 'Menyatakan sifat wajib rasul'],
+  nota: [['Sifat wajib rasul', 'Empat sifat wajib bagi rasul.', ['Siddiq: benar', 'Amanah: dipercayai', 'Tabligh: menyampaikan', 'Fatanah: bijaksana']]],
+  q: [['Sifat rasul yang bermaksud benar ialah…', ['Siddiq', 'Amanah', 'Tabligh', 'Fatanah'], 0, 'Rasul sentiasa bercakap benar.', 'Siddiq.'], ['Fatanah bermaksud…', ['bijaksana', 'benar', 'menyampaikan', 'dipercayai'], 0, 'Pandai dan cerdik.', 'Bijaksana.']]
+});
+X(3, 'pi', 3, {
+  sp: ['Menyatakan jenis najis dan cara menyucikannya'],
+  nota: [['Cara menyucikan najis mutawassitah', 'Najis sederhana yang paling biasa.', ['Buang najis dahulu', 'Basuh sehingga hilang warna, bau dan rasa', 'Contoh: kain terkena air kencing']]],
+  q: [['Najis mutawassitah dibasuh sehingga hilang…', ['warna, bau dan rasa', 'warna sahaja', 'bau sahaja', 'tidak perlu dibasuh'], 0, 'Najis mesti hilang sepenuhnya: tiga perkara yang dapat dikesan.', 'Warna, bau dan rasa.']]
+});
+X(3, 'pi', 4, {
+  sp: ['Menyatakan rukun solat dan melakukannya dengan tertib'],
+  nota: [['Rukun qauli dan fi’li', 'Rukun bacaan dan perbuatan.', ['Bacaan: takbiratul ihram, Al-Fatihah, tasyahhud akhir, selawat, salam', 'Perbuatan: berdiri, rukuk, iktidal, sujud, duduk antara dua sujud', 'Hati: niat']]],
+  q: [['Contoh rukun bacaan (qauli) ialah…', ['membaca Al-Fatihah', 'rukuk', 'sujud', 'berdiri'], 0, 'Dilakukan dengan lidah.', 'Membaca Al-Fatihah.']]
+});
+X(3, 'pi', 5, {
+  sp: ['Menceritakan zaman remaja Nabi Muhammad SAW', 'Mencontohi sifat jujur dan amanah Nabi'],
+  nota: [['Pengajaran', 'Kita contohi Nabi.', ['Jujur ketika berniaga', 'Amanah menjaga harta orang', 'Bijak menyelesaikan pertelingkahan']]],
+  q: [['Nabi berniaga dengan jujur. Kita mencontohi Nabi dengan…', ['tidak menipu', 'menipu sedikit', 'mengambil barang kawan', 'berbohong'], 0, 'Nabi digelar Al-Amin kerana sentiasa jujur.', 'Tidak menipu.']]
+});
+X(3, 'pi', 6, {
+  sp: ['Mengamalkan adab bergaul dengan rakan dan masyarakat'],
+  nota: [['Adab bergaul', 'Cara bergaul yang baik.', ['Memberi salam', 'Bercakap dengan sopan', 'Tidak mengejek', 'Membantu kawan yang susah', 'Memaafkan kesilapan kawan']]],
+  q: [['Kawan tersilap memijak kaki kamu dan meminta maaf. Kamu…', ['memaafkannya', 'memarahinya', 'memijak kakinya', 'tidak bercakap dengannya'], 0, 'Memaafkan ialah sifat mulia.', 'Memaafkannya.']]
+});
+X(3, 'pi', 7, {
+  sp: ['Membaca dan menulis perkataan Jawi suku kata tertutup'],
+  nota: [['Lebih banyak contoh', 'Suku kata tertutup.', ['ikan = ايکن', 'jalan = جالن', 'tangan = تاڠن', 'bantal = بنتل']]],
+  q: [['"tangan" dalam Jawi ialah…', ['تاڠن', 'تڠن', 'تاڠان', 'تنڠن'], 0, 'ta = تا, ngan = ڠن', 'تاڠن']]
 });
 })();
 
@@ -3538,7 +4037,7 @@ X(4, 'en', 6, {
     ['Joining sentences', 'and (add), but (contrast), because (reason), so (result).', ['It was hot, so we went swimming.', 'I like tea but I don’t like coffee.', 'He was late because the bus broke down.']],
     ['A good paragraph', 'Topic sentence + 2–3 supporting sentences + ending.', ['My favourite animal is the cat.', 'Cats are soft and cute.', 'My cat Comel sleeps on my bed.', 'I love her very much.']]
   ],
-  q: [['Which sentence is correct?', ['My birthday is in March.', 'my birthday is in march.', 'My Birthday is in march.', 'my birthday is in March'], 0, 'Capital for the start and for months. Full stop at the end.', 'My birthday is in March.'],
+  q: [['Which sentence uses capital letters correctly?', ['My birthday is in March.', 'my birthday is in march.', 'My Birthday is in march.', 'my birthday is in March'], 0, 'Capital for the start and for months. Full stop at the end.', 'My birthday is in March.'],
       ['It was raining, ___ we stayed at home.', ['so', 'but', 'because', 'or'], 0, 'Staying home is the result.', 'so'],
       ['Which list uses commas correctly?', ['eggs, milk and bread', 'eggs milk, and, bread', 'eggs, milk, and, bread', 'eggs milk and bread,'], 0, 'Commas between items, "and" before the last one.', 'eggs, milk and bread']]
 });
@@ -3839,7 +4338,7 @@ X(4, 'sc', 7, {
     ['Alkali||Alkalis', 'Rasa pahit dan licin. Menukar litmus merah kepada biru.||Taste bitter and feel slippery. Turn red litmus blue.', ['Sabun, syampu, ubat gigi||Soap, shampoo, toothpaste', 'Air kapur||Limewater', 'Serbuk penaik||Baking soda']],
     ['Neutral||Neutral', 'Tiada perubahan warna pada kedua-dua kertas litmus.||No colour change on either litmus paper.', ['Air suling||Distilled water', 'Larutan garam||Salt solution', 'Larutan gula||Sugar solution'], 'Jangan sesekali rasa bahan di makmal. Guna litmus!||Never taste anything in the lab. Use litmus!']
   ],
-  q: [['Alkali menukar litmus merah kepada…||Alkalis turn red litmus…', ['biru||blue', 'merah||red', 'hijau||green'], 0, 'Kebalikan asid.||The opposite of acids.', 'Biru.||Blue.'],
+  q: [['Alkali menukar litmus merah kepada…||Alkalis turn red litmus…', ['biru||blue', 'merah||red', 'hijau||green'], 0, 'Alkali melakukan perkara yang bertentangan dengan asid.||Alkalis do the opposite of acids.', 'Biru.||Blue.'],
       ['Larutan garam bersifat…||Salt solution is…', ['neutral', 'asid||acidic', 'alkali||alkaline'], 0, 'Tiada perubahan warna litmus.||No litmus colour change.', 'Neutral.'],
       ['Serbuk penaik bersifat…||Baking soda is…', ['alkali||alkaline', 'asid||acidic', 'neutral'], 0, 'Rasanya pahit sedikit.||It tastes a little bitter.', 'Alkali.||Alkaline.']]
 });
@@ -3883,7 +4382,7 @@ X(4, 'pi', 0, {
     ['Pengajaran', 'Teguh dengan akidah, tetapi tetap berbaik dengan semua orang.', ['Tidak ikut menyembah selain Allah', 'Hormat jiran berlainan agama', 'Tidak memaksa orang lain menganut agama'], 'Islam mengajar kita berbuat baik kepada semua manusia.']
   ],
   q: [['Surah Al-Kafirun diturunkan di…', ['Makkah', 'Madinah', 'Taif', 'Syam'], 0, 'Ia surah Makkiyyah.', 'Makkah.'],
-      ['Maksud ayat terakhir Surah Al-Kafirun ialah…', ['Bagimu agamamu, bagiku agamaku', 'Katakanlah, Dialah Allah Yang Esa', 'Segala puji bagi Allah', 'Demi masa'], 0, 'Ayat ke-6.', 'Bagimu agamamu, bagiku agamaku.'],
+      ['Maksud ayat terakhir Surah Al-Kafirun ialah…', ['Bagimu agamamu, bagiku agamaku', 'Katakanlah, Dialah Allah Yang Esa', 'Segala puji bagi Allah', 'Demi masa'], 0, 'Ayat terakhir Surah Al-Kafirun ialah ayat ke-6.', 'Bagimu agamamu, bagiku agamaku.'],
       ['Sikap yang betul kepada jiran berlainan agama ialah…', ['menghormati dan berbuat baik', 'memulaukan', 'mengejek', 'bergaduh'], 0, 'Islam mengajar berbuat baik kepada semua.', 'Menghormati dan berbuat baik.']]
 });
 
@@ -4017,9 +4516,9 @@ X(5, 'bm', 2, {
     ['Kata majmuk istilah khusus', 'Istilah bidang tertentu, ditulis terpisah.', ['garis pusat', 'kertas kerja', 'hak milik']],
     ['Kata majmuk mantap', 'Sudah diterima sebagai satu perkataan, ditulis bercantum.', ['matahari', 'kakitangan', 'beritahu', 'kerjasama', 'tandatangan']]
   ],
-  q: [['Ejaan yang betul ialah…', ['kerjasama', 'kerja sama', 'kerja-sama', 'kerjas ama'], 0, 'Kata majmuk mantap ditulis bercantum.', 'Kerjasama.'],
-      ['Ejaan yang betul ialah…', ['air terjun', 'airterjun', 'air-terjun', 'aIr terjun'], 0, 'Rangkai kata bebas ditulis terpisah.', 'Air terjun.'],
-      ['Ejaan yang betul ialah…', ['tandatangan', 'tanda tangan', 'tanda-tangan', 'tandat angan'], 0, 'Kata majmuk mantap.', 'Tandatangan.']]
+  q: [['Ejaan yang betul bagi kata majmuk yang bermaksud bekerja bersama-sama ialah…', ['kerjasama', 'kerja sama', 'kerja-sama', 'kerjas ama'], 0, 'Kata majmuk mantap ditulis bercantum.', 'Kerjasama.'],
+      ['Ejaan yang betul bagi tempat air jatuh dari tebing ialah…', ['air terjun', 'airterjun', 'air-terjun', 'aIr terjun'], 0, 'Rangkai kata bebas ditulis terpisah.', 'Air terjun.'],
+      ['Ejaan yang betul bagi nama yang ditulis sendiri pada surat ialah…', ['tandatangan', 'tanda tangan', 'tanda-tangan', 'tandat angan'], 0, 'Kata majmuk mantap.', 'Tandatangan.']]
 });
 
 X(5, 'bm', 3, {
@@ -4051,8 +4550,8 @@ X(5, 'bm', 5, {
     ['Ayat seruan', 'Menunjukkan perasaan.', ['Wah, cantiknya!', 'Aduh, sakitnya!', 'Syabas, kamu menang!']]
   ],
   q: [['"Sila masuk." ialah ayat perintah jenis…', ['silaan', 'larangan', 'suruhan', 'permintaan'], 0, 'Menjemput dengan hormat.', 'Silaan.'],
-      ['"Jangan memijak rumput." ialah ayat perintah jenis…', ['larangan', 'silaan', 'suruhan', 'permintaan'], 0, 'Kata "jangan".', 'Larangan.'],
-      ['"Aduh, sakitnya!" ialah ayat…', ['seruan', 'tanya', 'penyata', 'perintah'], 0, 'Meluahkan perasaan.', 'Ayat seruan.']]
+      ['"Jangan memijak rumput." ialah ayat perintah jenis…', ['larangan', 'silaan', 'suruhan', 'permintaan'], 0, 'Ayat yang bermula dengan "jangan" melarang kita.', 'Larangan.'],
+      ['"Aduh, sakitnya!" ialah ayat…', ['seruan', 'tanya', 'penyata', 'perintah'], 0, 'Ayat ini meluahkan perasaan sakit.', 'Ayat seruan.']]
 });
 
 X(5, 'bm', 6, {
@@ -4121,7 +4620,7 @@ X(5, 'en', 2, {
     ['much and many', 'many + countable, much + uncountable.', ['How many pencils do you have?', 'How much sugar do we need?', 'a lot of works with both']]
   ],
   q: [['How ___ money do you have?', ['much', 'many'], 0, 'Money is uncountable.', 'much'],
-      ['There aren’t ___ eggs left.', ['any', 'some', 'many a', 'much'], 0, 'Negative sentence.', 'any'],
+      ['There aren’t ___ eggs left.', ['any', 'some', 'many a', 'much'], 0, 'This is a negative sentence. Use the word for negatives and questions.', 'any'],
       ['Which noun is uncountable?', ['rice', 'apple', 'book', 'egg'], 0, 'You cannot count it one by one.', 'rice']]
 });
 
@@ -4132,9 +4631,9 @@ X(5, 'en', 3, {
     ['on', 'Days and dates.', ['on Friday', 'on 31 August', 'on my birthday']],
     ['in', 'Months, years, seasons, parts of the day.', ['in July', 'in 2027', 'in the morning']]
   ],
-  q: [['Merdeka Day is ___ 31 August.', ['on', 'in', 'at'], 0, 'A date.', 'on'],
+  q: [['Merdeka Day is ___ 31 August.', ['on', 'in', 'at'], 0, '31 August is a date. Which word goes with dates?', 'on'],
       ['I wake up ___ six o’clock.', ['at', 'on', 'in'], 0, 'A clock time.', 'at'],
-      ['We moved here ___ 2025.', ['in', 'on', 'at'], 0, 'A year.', 'in']]
+      ['We moved here ___ 2025.', ['in', 'on', 'at'], 0, '2025 is a year. Which word goes with years?', 'in']]
 });
 
 X(5, 'en', 4, {
@@ -4144,7 +4643,7 @@ X(5, 'en', 4, {
     ['Adjectives and pronouns', 'my → mine, your → yours, her → hers, our → ours, their → theirs.', ['This is my pen. It’s mine.', 'Is this your cap? Is it yours?', 'Their house is big. Theirs is big.']]
   ],
   q: [['The toilet for girls is the ___ toilet.', ['girls’', 'girl’s', 'girls', 'girles'], 0, 'Many girls own it.', 'girls’'],
-      ['This bag belongs to them. It is ___.', ['theirs', 'their', 'them', 'they'], 0, 'Possessive pronoun.', 'theirs']]
+      ['This bag belongs to them. It is ___.', ['theirs', 'their', 'them', 'they'], 0, 'Use the word that means "belongs to them".', 'theirs']]
 });
 
 X(5, 'en', 5, {
@@ -4164,7 +4663,7 @@ X(5, 'en', 6, {
     ['Adverbs', 'Describe how actions happen.', ['The waves rolled gently.', 'Children laughed loudly.', 'The sun set slowly.']]
   ],
   q: [['Which word is an adverb?', ['gently', 'gentle', 'gentleness', 'gent'], 0, 'Many adverbs end in -ly.', 'gently'],
-      ['"I can smell grilled fish." uses the sense of…', ['smell', 'sight', 'touch', 'hearing'], 0, 'The nose.', 'smell']]
+      ['"I can smell grilled fish." uses the sense of…', ['smell', 'sight', 'touch', 'hearing'], 0, 'We smell with our nose.', 'smell']]
 });
 
 X(5, 'en', 7, {
@@ -4478,7 +4977,7 @@ X(5, 'pi', 3, {
     ['Sunat hari Jumaat', 'Amalan yang dianjurkan.', ['Mandi sunat Jumaat', 'Memakai pakaian bersih dan wangi', 'Membaca Surah Al-Kahfi', 'Berselawat ke atas Nabi', 'Datang awal ke masjid']],
     ['Adab khutbah', 'Khutbah sebahagian daripada solat Jumaat.', ['Diam dan mendengar', 'Tidak bermain telefon', 'Duduk menghadap khatib']]
   ],
-  q: [['Surah yang sunat dibaca pada hari Jumaat ialah…', ['Al-Kahfi', 'Al-Fil', 'An-Nas', 'Al-Asr'], 0, 'Surah ke-18.', 'Al-Kahfi.'],
+  q: [['Surah yang sunat dibaca pada hari Jumaat ialah…', ['Al-Kahfi', 'Al-Fil', 'An-Nas', 'Al-Asr'], 0, 'Surah ini ialah surah ke-18 dalam Al-Quran.', 'Al-Kahfi.'],
       ['Solat Jumaat tidak wajib bagi orang yang…', ['bermusafir', 'sihat', 'baligh', 'bermastautin'], 0, 'Dalam perjalanan jauh.', 'Bermusafir.']]
 });
 
@@ -4575,7 +5074,7 @@ X(6, 'bm', 3, {
     ['Apitan kata kerja pasif', 'Digunakan dalam ayat pasif.', ['di-…-kan: dibersihkan, dihantarkan', 'di-…-i: dihadiri, disayangi'], '-kan biasanya untuk benda; -i untuk tempat atau orang.']
   ],
   q: [['Majlis itu ___ oleh ramai tetamu.', ['dihadiri', 'dihadirkan', 'menghadiri', 'kehadiran'], 0, 'Ayat pasif. Hadir di suatu tempat menggunakan -i.', 'Dihadiri.'],
-      ['per + satu + an = ?', ['persatuan', 'pesatuan', 'kesatuan', 'penyatuan'], 0, 'Apitan per-…-an.', 'Persatuan.'],
+      ['per + satu + an = ?', ['persatuan', 'pesatuan', 'kesatuan', 'penyatuan'], 0, 'Gunakan imbuhan apitan per-…-an pada kata dasar.', 'Persatuan.'],
       ['Murid-murid ___ tangan dengan guru.', ['bersalaman', 'menyalam', 'disalamkan', 'kesalaman'], 0, 'Perbuatan saling melakukan sesuatu.', 'Bersalaman.']]
 });
 
@@ -4599,7 +5098,7 @@ X(6, 'bm', 5, {
   ],
   q: [['"Buku ___ dibeli oleh ibu sangat menarik."', ['yang', 'dan', 'atau', 'lalu'], 0, 'Kata hubung pancangan relatif.', 'yang'],
       ['"Adik menangis ___ tertidur." (berturutan)', ['lalu', 'tetapi', 'atau', 'supaya'], 0, 'Perbuatan berlaku satu selepas satu.', 'lalu'],
-      ['"Kami belajar ___ berjaya."', ['supaya', 'tetapi', 'atau', 'dan'], 0, 'Menunjukkan tujuan.', 'supaya']]
+      ['"Kami belajar ___ berjaya."', ['supaya', 'tetapi', 'atau', 'dan'], 0, 'Mereka belajar dengan tujuan untuk berjaya.', 'supaya']]
 });
 
 X(6, 'bm', 6, {
@@ -4623,7 +5122,7 @@ X(6, 'bm', 7, {
     ['Sajak', 'Puisi moden yang bebas, tiada rima tetap.', ['Bertema kasih ibu, alam, tanah air', 'Dibaca dengan penghayatan', 'Ada rangkap dan baris']]
   ],
   q: [['Dalam pantun "Buah cempedak di luar pagar", baris maksudnya ialah…', ['Saya budak baru belajar, kalau salah tolong tunjukkan', 'Buah cempedak di luar pagar, ambil galah tolong jolokkan', 'Buah cempedak di luar pagar', 'Ambil galah tolong jolokkan'], 0, 'Baris 3 dan 4.', 'Saya budak baru belajar…'],
-      ['Puisi moden yang tidak mempunyai rima tetap ialah…', ['sajak', 'pantun', 'syair', 'gurindam'], 0, 'Lebih bebas.', 'Sajak.']]
+      ['Puisi moden yang tidak mempunyai rima tetap ialah…', ['sajak', 'pantun', 'syair', 'gurindam'], 0, 'Puisi moden ini lebih bebas daripada pantun dan syair.', 'Sajak.']]
 });
 
 X(6, 'bm', 8, {
@@ -4634,8 +5133,8 @@ X(6, 'bm', 8, {
     ['Karangan berformat', 'Ikut format yang betul.', ['Surat kiriman tidak rasmi: kepada kawan', 'Laporan: tajuk, tarikh, isi, nama pelapor', 'E-mel: kepada, perkara, isi, penutup']],
     ['Penanda wacana', 'Menghubungkan perenggan.', ['Pertama sekali, …', 'Selain itu, … / Di samping itu, …', 'Seterusnya, …', 'Akhir sekali, … / Kesimpulannya, …']]
   ],
-  q: [['Penanda wacana untuk isi kedua ialah…', ['Selain itu,', 'Pertama sekali,', 'Kesimpulannya,', 'Pada suatu hari,'], 0, 'Menambah isi.', 'Selain itu,'],
-      ['Bahagian cerita di mana masalah diselesaikan ialah…', ['peleraian', 'permulaan', 'klimaks', 'tajuk'], 0, 'Selepas klimaks.', 'Peleraian.'],
+  q: [['Penanda wacana untuk isi kedua ialah…', ['Selain itu,', 'Pertama sekali,', 'Kesimpulannya,', 'Pada suatu hari,'], 0, 'Penanda wacana ini menambah isi baharu.', 'Selain itu,'],
+      ['Bahagian cerita di mana masalah diselesaikan ialah…', ['peleraian', 'permulaan', 'klimaks', 'tajuk'], 0, 'Bahagian ini datang selepas klimaks, apabila masalah selesai.', 'Peleraian.'],
       ['Laporan mesti mengandungi…', ['tajuk, tarikh dan nama pelapor', 'pantun', 'dialog sahaja', 'gambar sahaja'], 0, 'Format rasmi laporan.', 'Tajuk, tarikh dan nama pelapor.']]
 });
 })();
@@ -4691,7 +5190,7 @@ X(6, 'en', 3, {
     ['Subordinating conjunctions', 'because, although, when, if.', ['I stayed at home because I was sick.', 'Although it was raining, we played football.', 'Call me when you arrive.', 'If you study, you will pass.']]
   ],
   q: [['___ it was raining, we played football.', ['Although', 'Because', 'So', 'Or'], 0, 'Rain did not stop the game.', 'Although'],
-      ['___ you study hard, you will pass.', ['If', 'But', 'Although', 'Or'], 0, 'A condition.', 'If'],
+      ['___ you study hard, you will pass.', ['If', 'But', 'Although', 'Or'], 0, 'The sentence gives a condition for passing.', 'If'],
       ['Call me ___ you arrive.', ['when', 'but', 'or', 'although'], 0, 'At the time of arriving.', 'when']]
 });
 
@@ -4703,7 +5202,7 @@ X(6, 'en', 4, {
     ['as … as', 'Equal or not equal.', ['Ali is as tall as Ravi.', 'A cat is not as big as a tiger.', 'This book is as interesting as that one.']]
   ],
   q: [['A cat is ___ big as a tiger.', ['not as', 'as not', 'not more', 'less as'], 0, 'Showing they are not equal.', 'not as'],
-      ['little → less → ___', ['least', 'littlest', 'lesser', 'most little'], 0, 'Irregular form.', 'least'],
+      ['little → less → ___', ['least', 'littlest', 'lesser', 'most little'], 0, 'This adjective has an irregular form. Learn it by heart.', 'least'],
       ['This is the ___ question in the test.', ['easiest', 'easyest', 'most easy', 'easier'], 0, 'y → -iest.', 'easiest']]
 });
 
@@ -4741,7 +5240,7 @@ X(6, 'en', 7, {
   ],
   q: [['The antonym of "generous" is…', ['selfish', 'kind', 'rich', 'helpful'], 0, 'Someone who does not share.', 'selfish'],
       ['re + write = rewrite. It means…', ['write again', 'not write', 'write badly', 'write first'], 0, 're- means again.', 'write again'],
-      ['A synonym of "enormous" is…', ['huge', 'tiny', 'thin', 'short'], 0, 'Very big.', 'huge'],
+      ['A synonym of "enormous" is…', ['huge', 'tiny', 'thin', 'short'], 0, 'Enormous means very big.', 'huge'],
       ['care + less = careless. It means…', ['without care', 'full of care', 'care again', 'more care'], 0, '-less means without.', 'without care']]
 });
 })();
@@ -4775,7 +5274,7 @@ X(6, 'mt', 1, {
     ['Masalah harian', 'Tulis ayat matematik dahulu.', ['3 kotak 12 pensel ditambah 5 pensel: 3 × 12 + 5 = 41', 'RM50 dibahagi 4 orang selepas tolak RM10: (50 − 10) ÷ 4 = RM10', '2 baris 15 kerusi dan 3 baris 10 kerusi: 2 × 15 + 3 × 10 = 60'], 'Salah tertib = jawapan salah walaupun pengiraan betul.']
   ],
   q: [['24 ÷ 4 × 2 = ?', ['12', '3', '48', '6'], 0, 'Bahagi dan darab sama aras. Buat dari kiri.', '6 × 2 = 12'],
-      ['(50 − 10) ÷ 4 = ?', ['10', '47.5', '15', '40'], 0, 'Kurungan dahulu.', '40 ÷ 4 = 10'],
+      ['(50 − 10) ÷ 4 = ?', ['10', '47.5', '15', '40'], 0, 'Selesaikan dalam kurungan dahulu, kemudian bahagi.', '40 ÷ 4 = 10'],
       ['2 × 15 + 3 × 10 = ?', ['60', '330', '450', '75'], 0, 'Darab dahulu, kemudian tambah.', '30 + 30 = 60'],
       ['50 − 20 + 5 = ?', ['35', '25', '45', '15'], 0, 'Tolak dan tambah dari kiri.', '30 + 5 = 35']]
 });
@@ -4935,7 +5434,7 @@ X(6, 'sc', 2, {
   ],
   q: [['Ikan badut dan anemon laut menunjukkan…||Clownfish and sea anemone show…', ['mutualisme||mutualism', 'parasitisme||parasitism', 'persaingan||competition'], 0, 'Kedua-duanya mendapat faedah.||Both benefit.', 'Mutualisme.||Mutualism.'],
       ['Orkid tumbuh pada batang pokok tanpa merosakkannya. Ini ialah…||An orchid grows on a tree trunk without harming it. This is…', ['komensalisme||commensalism', 'parasitisme||parasitism', 'mutualisme||mutualism'], 0, 'Pokok tidak untung, tidak rugi.||The tree neither gains nor loses.', 'Komensalisme.||Commensalism.'],
-      ['Nyamuk menghisap darah manusia. Ini ialah…||A mosquito sucks human blood. This is…', ['parasitisme||parasitism', 'mutualisme||mutualism', 'komensalisme||commensalism'], 0, 'Manusia dirugikan.||The human is harmed.', 'Parasitisme.||Parasitism.']]
+      ['Nyamuk menghisap darah manusia. Ini ialah…||A mosquito sucks human blood. This is…', ['parasitisme||parasitism', 'mutualisme||mutualism', 'komensalisme||commensalism'], 0, 'Nyamuk mendapat makanan, manusia dirugikan.||The mosquito gets food; the human is harmed.', 'Parasitisme.||Parasitism.']]
 });
 
 X(6, 'sc', 3, {
@@ -5116,7 +5615,7 @@ X(6, 'pi', 7, {
     ['Khalifah di bumi', 'Manusia ditugaskan menjaga bumi.', ['Menanam pokok', 'Tidak membuang sampah ke sungai', 'Menyayangi haiwan', 'Kitar semula']],
     ['Tidak membazir', 'Pembaziran ialah amalan yang dilarang.', ['Tutup paip selepas berwuduk', 'Ambil makanan secukupnya', 'Matikan suis apabila keluar bilik']]
   ],
-  q: [['Mematikan suis kipas apabila keluar kelas menunjukkan sikap…', ['tidak membazir', 'malas', 'sombong', 'cuai'], 0, 'Menjimatkan elektrik.', 'Tidak membazir.'],
+  q: [['Mematikan suis kipas apabila keluar kelas menunjukkan sikap…', ['tidak membazir', 'malas', 'sombong', 'cuai'], 0, 'Mematikan suis menjimatkan elektrik.', 'Tidak membazir.'],
       ['Tidak meniru semasa ujian menunjukkan sifat…', ['amanah dan jujur', 'pemarah', 'kedekut', 'pemalu'], 0, 'Menjaga kepercayaan guru.', 'Amanah dan jujur.']]
 });
 

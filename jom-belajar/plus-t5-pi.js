@@ -40,7 +40,7 @@ X(5, 'pi', 3, {
     ['Sunat hari Jumaat', 'Amalan yang dianjurkan.', ['Mandi sunat Jumaat', 'Memakai pakaian bersih dan wangi', 'Membaca Surah Al-Kahfi', 'Berselawat ke atas Nabi', 'Datang awal ke masjid']],
     ['Adab khutbah', 'Khutbah sebahagian daripada solat Jumaat.', ['Diam dan mendengar', 'Tidak bermain telefon', 'Duduk menghadap khatib']]
   ],
-  q: [['Surah yang sunat dibaca pada hari Jumaat ialah…', ['Al-Kahfi', 'Al-Fil', 'An-Nas', 'Al-Asr'], 0, 'Surah ke-18.', 'Al-Kahfi.'],
+  q: [['Surah yang sunat dibaca pada hari Jumaat ialah…', ['Al-Kahfi', 'Al-Fil', 'An-Nas', 'Al-Asr'], 0, 'Surah ini ialah surah ke-18 dalam Al-Quran.', 'Al-Kahfi.'],
       ['Solat Jumaat tidak wajib bagi orang yang…', ['bermusafir', 'sihat', 'baligh', 'bermastautin'], 0, 'Dalam perjalanan jauh.', 'Bermusafir.']]
 });
 

@@ -94,7 +94,7 @@ X(4, 'sc', 7, {
     ['Alkali||Alkalis', 'Rasa pahit dan licin. Menukar litmus merah kepada biru.||Taste bitter and feel slippery. Turn red litmus blue.', ['Sabun, syampu, ubat gigi||Soap, shampoo, toothpaste', 'Air kapur||Limewater', 'Serbuk penaik||Baking soda']],
     ['Neutral||Neutral', 'Tiada perubahan warna pada kedua-dua kertas litmus.||No colour change on either litmus paper.', ['Air suling||Distilled water', 'Larutan garam||Salt solution', 'Larutan gula||Sugar solution'], 'Jangan sesekali rasa bahan di makmal. Guna litmus!||Never taste anything in the lab. Use litmus!']
   ],
-  q: [['Alkali menukar litmus merah kepada…||Alkalis turn red litmus…', ['biru||blue', 'merah||red', 'hijau||green'], 0, 'Kebalikan asid.||The opposite of acids.', 'Biru.||Blue.'],
+  q: [['Alkali menukar litmus merah kepada…||Alkalis turn red litmus…', ['biru||blue', 'merah||red', 'hijau||green'], 0, 'Alkali melakukan perkara yang bertentangan dengan asid.||Alkalis do the opposite of acids.', 'Biru.||Blue.'],
       ['Larutan garam bersifat…||Salt solution is…', ['neutral', 'asid||acidic', 'alkali||alkaline'], 0, 'Tiada perubahan warna litmus.||No litmus colour change.', 'Neutral.'],
       ['Serbuk penaik bersifat…||Baking soda is…', ['alkali||alkaline', 'asid||acidic', 'neutral'], 0, 'Rasanya pahit sedikit.||It tastes a little bitter.', 'Alkali.||Alkaline.']]
 });

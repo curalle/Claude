@@ -20,11 +20,13 @@ There are lessons for all six years (about 270 chapters), so both versions use t
 
 - **One link, pick your role.** The first page shows each student, plus *Cikgu / Ibu Bapa* (PIN protected, default `1234`).
 - **Placement check.** A short adaptive check for each subject. If a student gets half or more wrong, it drops to the year below (for example Tahun 4 → Tahun 3) and adds foundation chapters ("Asas dahulu") to that student's path.
-- **Every chapter has four tabs:**
-  - Peta Minda: an animated mindmap that grows branch by branch.
+- **Every chapter has five tabs:**
+  - Peta Minda: an animated mindmap that grows branch by branch, with several examples per topic.
+  - Nota: the learning standards the chapter covers, then fuller notes, each with several varied examples and a tip.
   - Belajar: a step-by-step SVG animation with narration, play/pause, replay and 🐢 slow speed.
   - Main: memory cards, balloon pop and sorting games.
-  - Kuiz: no time limit.
+  - Kuiz: no time limit. Each attempt draws a different mix from a larger question bank.
+- **Reward arcade.** Finishing a quiz, review or placement check earns a ticket. Each ticket plays one 45-second game: Roket Bintang, Lompat Katak, Kereta Laju or Pop Gelembung. Best scores are kept.
 - **💡 Bantu Saya (Recall)** is always on screen. It gives help in five steps: read aloud → hint → animated worked example → slow re-teach → back-step to an earlier skill. Using it never costs stars, and any question it was used on comes back in review.
 - **Mastery and review.** A chapter counts as mastered after passing its quiz (80% or more) on 3 different days. Missed or Recall-assisted questions come back after 1, 3 and 7 days.
 - **Motivation.** Stars, badges, a forgiving streak (one missed day does not reset it), and a knowledge tree that grows a leaf for every chapter. Wrong answers get a gentle response: no red crosses and no buzzer.
@@ -65,7 +67,12 @@ Then open http://localhost:8000.
 
 Who appears on the first page is set in `config.js`: names, years and colours.
 
-All lessons are plain data in `data-t1.js` to `data-t6.js`, so no code changes are needed. Each chapter looks like this:
+All lessons are plain data, so no code changes are needed:
+
+- `data-t1.js` to `data-t6.js` hold the chapters.
+- `plus-*.js` files deepen them. Each `X(year, subject, chapterIndex, {...})` call adds learning standards (`sp`), notes (`nota: [[title, explanation, [examples], tip]]`), extra mindmap examples (`ex`) and more questions (`q`) to an existing chapter.
+
+Each chapter looks like this:
 
 ```js
 { t: 'Title',

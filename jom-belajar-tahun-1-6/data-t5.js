@@ -18,7 +18,7 @@ bm: [
   n: [['Kata majmuk', 'Dua kata dasar yang membawa satu maksud.', 'kapal terbang, rumah sakit'], ['Dieja terpisah', 'Kebanyakan kata majmuk ditulis terpisah.', 'meja tulis'], ['Dieja bercantum', 'Ada yang sudah mantap ditulis bercantum.', 'kakitangan, matahari, beritahu']],
   a: ['pairs', { it: [['kapal + terbang', 'kapal terbang'], ['mata + hari', 'matahari'], ['air + mata', 'air mata'], ['kaki + tangan', 'kakitangan']], h: ['Kata dasar', 'Kata majmuk'] }],
   q: [['Ejaan kata majmuk yang betul ialah…', ['matahari', 'mata hari', 'mata-hari', 'matah ari'], 0, 'Kata majmuk mantap ditulis bercantum.', 'Matahari.'],
-      ['Ejaan kata majmuk yang betul ialah…', ['kapal terbang', 'kapalterbang', 'kapal-terbang', 'kapalter bang'], 0, 'Kebanyakan kata majmuk dieja terpisah.', 'Kapal terbang.'],
+      ['Bagaimanakah ejaan kata majmuk bagi kapal yang terbang?', ['kapal terbang', 'kapalterbang', 'kapal-terbang', 'kapalter bang'], 0, 'Kebanyakan kata majmuk dieja terpisah.', 'Kapal terbang.'],
       ['"Air mata" ialah…', ['kata majmuk', 'kata ganda', 'kata tanya', 'kata sendi'], 0, 'Dua kata dasar dengan satu maksud.', 'Kata majmuk.']],
   p: [['kapal + terbang', 'kapal terbang'], ['mata + hari', 'matahari'], ['air + mata', 'air mata'], ['kaki + tangan', 'kakitangan']] },
 { t: 'Kata Pemeri: ialah dan adalah',

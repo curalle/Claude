@@ -94,7 +94,7 @@ X(6, 'pi', 7, {
     ['Khalifah di bumi', 'Manusia ditugaskan menjaga bumi.', ['Menanam pokok', 'Tidak membuang sampah ke sungai', 'Menyayangi haiwan', 'Kitar semula']],
     ['Tidak membazir', 'Pembaziran ialah amalan yang dilarang.', ['Tutup paip selepas berwuduk', 'Ambil makanan secukupnya', 'Matikan suis apabila keluar bilik']]
   ],
-  q: [['Mematikan suis kipas apabila keluar kelas menunjukkan sikap…', ['tidak membazir', 'malas', 'sombong', 'cuai'], 0, 'Menjimatkan elektrik.', 'Tidak membazir.'],
+  q: [['Mematikan suis kipas apabila keluar kelas menunjukkan sikap…', ['tidak membazir', 'malas', 'sombong', 'cuai'], 0, 'Mematikan suis menjimatkan elektrik.', 'Tidak membazir.'],
       ['Tidak meniru semasa ujian menunjukkan sifat…', ['amanah dan jujur', 'pemarah', 'kedekut', 'pemalu'], 0, 'Menjaga kepercayaan guru.', 'Amanah dan jujur.']]
 });
 

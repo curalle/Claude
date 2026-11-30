@@ -34,7 +34,7 @@ X(1, 'am', 2, {
     ['Menjaga haiwan', 'Haiwan juga perlu kasih sayang.', ['Beri makan dan minum', 'Bersihkan tempat tinggal', 'Jangan pukul atau buli haiwan']]
   ],
   q: [['Lebah mengambil … daripada bunga.', ['madu (nektar)', 'daun', 'tanah', 'batu'], 0, 'Lebah menghasilkan madu.', 'Madu (nektar).'],
-      ['Cacing tinggal di dalam…', ['tanah', 'pokok', 'awan', 'sungai'], 0, 'Ia menggali.', 'Tanah.'],
+      ['Cacing tinggal di dalam…', ['tanah', 'pokok', 'awan', 'sungai'], 0, 'Cacing menggali dan tinggal di bawah permukaan.', 'Tanah.'],
       ['Cara menyayangi kucing ialah…', ['memberi makan dan minum', 'memukulnya', 'mengejarnya', 'menarik ekornya'], 0, 'Haiwan juga perlu dijaga.', 'Memberi makan dan minum.']]
 });
 
@@ -46,8 +46,8 @@ X(1, 'am', 3, {
     ['Eksperimen kacang hijau', 'Tanam kacang hijau atas kapas basah.', ['Hari 1: biji benih', 'Hari 3: akar kecil keluar', 'Hari 7: anak pokok 🌱']]
   ],
   q: [['Biji kacang hijau di atas kapas basah akan…', ['bercambah', 'menjadi batu', 'cair', 'terbang'], 0, 'Air membantu biji tumbuh.', 'Bercambah.'],
-      ['Bahagian yang memegang pokok tegak ialah…', ['batang', 'bunga', 'buah', 'daun'], 0, 'Seperti tiang.', 'Batang.'],
-      ['Tumbuhan memerlukan air, udara dan…', ['cahaya matahari', 'gula-gula', 'kegelapan', 'plastik'], 0, '☀️', 'Cahaya matahari.']]
+      ['Bahagian yang memegang pokok tegak ialah…', ['batang', 'bunga', 'buah', 'daun'], 0, 'Bahagian ini tegak seperti tiang yang memegang pokok.', 'Batang.'],
+      ['Tumbuhan memerlukan air, udara dan…', ['cahaya matahari', 'gula-gula', 'kegelapan', 'plastik'], 0, 'Tumbuhan perlu diletakkan di tempat yang cerah. ☀️', 'Cahaya matahari.']]
 });
 
 X(1, 'am', 4, {
@@ -80,8 +80,8 @@ X(1, 'am', 6, {
     ['Bunyi', 'Dengar dan bezakan.', ['Kuat: dram, loceng besar', 'Perlahan: bisikan, angin', 'Tinggi: wisel', 'Rendah: gendang besar']],
     ['Rentak', 'Ikut ketukan lagu.', ['Tepuk, tepuk, hentak', 'Jalan ikut irama', 'Main kompang mengikut rentak']]
   ],
-  q: [['Merah + biru = ?', ['ungu', 'hijau', 'jingga', 'coklat'], 0, '🟥 + 🟦', 'Ungu 🟪'],
-      ['Bunyi wisel ialah bunyi yang…', ['tinggi', 'rendah', 'senyap', 'tiada'], 0, 'Bunyinya nyaring.', 'Tinggi.'],
+  q: [['Merah + biru = ?', ['ungu', 'hijau', 'jingga', 'coklat'], 0, 'Bayangkan cat merah dicampur dengan cat biru. 🟥 + 🟦', 'Ungu 🟪'],
+      ['Bunyi wisel ialah bunyi yang…', ['tinggi', 'rendah', 'senyap', 'tiada'], 0, 'Wisel berbunyi nyaring, bukan berat dan dalam.', 'Tinggi.'],
       ['Alat muzik tradisional yang dipukul dengan tangan ialah…', ['kompang', 'seruling', 'gitar', 'biola'], 0, 'Dimainkan semasa majlis perkahwinan.', 'Kompang.']]
 });
 })();
