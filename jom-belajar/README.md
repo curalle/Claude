@@ -1,19 +1,25 @@
 # Jom Belajar
 
-A catch-up learning web app for three primary students who are behind their class:
+A catch-up learning web app for primary students who are behind their class. It comes in two versions built from the same code and lessons:
 
-| Student | Year | Curriculum |
-|---|---|---|
-| Uwais Fateeh | Tahun 1 | Kurikulum Persekolahan 2027 (KP2027) |
-| Hanees Sumayyah | Tahun 4 | KSSR Semakan |
-| Umar Farooq | Tahun 6 | KSSR Semakan |
+- **Named version** (`jom-belajar/`) for three students:
 
-Subjects: Bahasa Melayu, English, Matematik (in BM), Pendidikan Islam, plus Sains Dwibahasa (BM/English) for Tahun 4 and 6. Under KP2027, Tahun 1 has no separate Sains: it is part of the integrated subject **Alam dan Manusia**, which Uwais gets instead.
+  | Student | Year | Curriculum |
+  |---|---|---|
+  | Uwais Fateeh | Tahun 1 | Kurikulum Persekolahan 2027 (KP2027) |
+  | Hanees Sumayyah | Tahun 4 | KSSR Semakan |
+  | Umar Farooq | Tahun 6 | KSSR Semakan |
+
+- **Year-picker version** (`jom-belajar-tahun-1-6/`) with no names: the first page asks the child to pick Tahun 1 to 6.
+
+Subjects: Bahasa Melayu, English, Matematik (in BM), Pendidikan Islam, plus Sains Dwibahasa (BM/English) for Tahun 2 to 6. Under KP2027, Tahun 1 has no separate Sains: it is part of the integrated subject **Alam dan Manusia**, which Tahun 1 gets instead.
+
+There are lessons for all six years (about 270 chapters), so both versions use the full set.
 
 ## What it does
 
 - **One link, pick your role.** The first page shows each student, plus *Cikgu / Ibu Bapa* (PIN protected, default `1234`).
-- **Placement check.** A short adaptive check for each subject. If a Tahun 4 or 6 student gets half or more wrong, it drops to the year below (T4 → T1, T6 → T4) and adds foundation chapters ("Asas dahulu") to that student's path.
+- **Placement check.** A short adaptive check for each subject. If a student gets half or more wrong, it drops to the year below (for example Tahun 4 → Tahun 3) and adds foundation chapters ("Asas dahulu") to that student's path.
 - **Every chapter has four tabs:**
   - Peta Minda: an animated mindmap that grows branch by branch.
   - Belajar: a step-by-step SVG animation with narration, play/pause, replay and 🐢 slow speed.
@@ -45,7 +51,7 @@ Chapter assignments are saved on the device where you make them, so assign chapt
 
 ## Hosting
 
-It is a static site with no build step. To get a public link, put this folder on any static host (GitHub Pages, Netlify, etc.). To try it locally:
+It is a static site. To get a public link, put either app folder on any static host (GitHub Pages, Netlify, etc.). To try it locally:
 
 ```
 cd jom-belajar && python3 -m http.server 8000
@@ -55,7 +61,11 @@ Then open http://localhost:8000.
 
 ## Editing content
 
-All lessons are plain data in `data-t1.js`, `data-t4.js` and `data-t6.js`, so no code changes are needed. Each chapter looks like this:
+`jom-belajar/` is the source for both versions. Edit lessons here, then run `python3 build.py` to update `jom-belajar-tahun-1-6/` and the single-file copies (`jom-belajar-satu-fail.html` and `jom-belajar-tahun-1-6-satu-fail.html`).
+
+Who appears on the first page is set in `config.js`: names, years and colours.
+
+All lessons are plain data in `data-t1.js` to `data-t6.js`, so no code changes are needed. Each chapter looks like this:
 
 ```js
 { t: 'Title',

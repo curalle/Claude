@@ -54,7 +54,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,g[data-a]:focus-visible
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px max(4vw,12px,env(safe-area-inset-right,0px)) 8px max(4vw,12px,env(safe-area-inset-left,0px));padding-top:calc(8px + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
 .bk{width:46px;height:46px;border-radius:14px;font-size:2rem;line-height:1;background:var(--card);border:2px solid var(--line);flex:none}
 .bt{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;flex:1;overflow:hidden}
-.bt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt{flex:1 1 0}
+.bt span{line-height:1.15}
+@media(max-width:520px){.bt span{font-size:.92rem}}
+@media(max-width:430px){.bar .pill:not(.lang){display:none}.tabs button{flex:1 1 0;padding:6px 2px;font-size:.82rem}}
 .av{flex:none;border-radius:50%}
 @media(max-width:520px){.bar .pill:not(.lang){padding:4px 7px;font-size:.85rem}.bt .av{display:none}}
 /* role page */
@@ -148,6 +151,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,g[data-a]:focus-visible
 .br{fill:none;stroke-width:4;stroke-linecap:round}
 .mml{display:flex;flex-wrap:wrap;gap:8px}
 .mmi{padding:10px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:1rem}
+.mmi.sel{border-color:var(--me);background:#fff3bf;color:#25213b}
+#mmd{margin-top:14px}
 .nodecard{background:var(--card);border:3px solid var(--c);border-radius:24px;padding:18px}
 .nodecard .big,.big{font-size:1.2rem;line-height:1.5}
 .ex{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:1.08rem}
@@ -209,7 +214,7 @@ html.dys .stage text{font-family:Lexend,sans-serif}
 .pb{min-height:48px;padding:8px 12px;border-radius:14px;background:var(--soft);border:2px solid var(--line);font-weight:800}
 .pb.main{flex:1;background:var(--me);color:#fff;border-color:transparent;font-size:1.1rem;min-width:120px}
 .pb.on{background:#fff3bf;border-color:#fab005;color:#5c3c00}
-@media(max-width:520px){.pb.main{order:-1;flex-basis:100%}.pb{flex:1}}
+@media(max-width:520px){.pb.main{order:-1;flex-basis:100%}.pb{flex:1 1 auto;padding:8px 10px}}
 .try{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px}
 /* quiz */
 .qprog{display:flex;align-items:center;gap:6px;margin-bottom:14px}
@@ -334,6 +339,10 @@ html.rm .stage .tfill{opacity:1}
 <script src="anim.js"></script>
 <script src="gen.js"></script>
 <script src="data-t1.js"></script>
+<script src="data-t2.js"></script>
+<script src="data-t3.js"></script>
 <script src="data-t4.js"></script>
+<script src="data-t5.js"></script>
 <script src="data-t6.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>

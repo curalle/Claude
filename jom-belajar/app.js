@@ -8,11 +8,12 @@ const app = $('#app');
 const D = window.JBD || {};
 
 /* ---------- people and subjects ---------- */
-const STU = [
-  { id: 'uwais', name: 'Uwais Fateeh', short: 'Uwais', year: 1, col: '#f76707', av: 'sun', cur: 'KP2027' },
-  { id: 'hanees', name: 'Hanees Sumayyah', short: 'Hanees', year: 4, col: '#d6336c', av: 'flower', cur: 'KSSR Semakan' },
-  { id: 'umar', name: 'Umar Farooq', short: 'Umar', year: 6, col: '#6741d9', av: 'rocket', cur: 'KSSR Semakan' }
-];
+/* Learners come from config.js (window.JBCFG). Each: {id, name, short, year, col, av, cur}.
+   named: false = profiles are school years, not children, so greetings leave out the name. */
+const CFG = window.JBCFG || {};
+const STU = CFG.learners || [];
+const NAMED = CFG.named !== false;
+const KEY = CFG.storageKey || 'jomBelajar.v1';
 const SUB = {
   bm: { n: 'Bahasa Melayu', c: '#e03131', ic: 'bm' },
   en: { n: 'English', c: '#1971c2', ic: 'en' },
@@ -21,9 +22,11 @@ const SUB = {
   am: { n: 'Alam dan Manusia', c: '#2b8a3e', ic: 'am' },
   pi: { n: 'Pendidikan Islam', c: '#0b7285', ic: 'pi' }
 };
-const YSUB = { 1: ['bm', 'en', 'mt', 'am', 'pi'], 4: ['bm', 'en', 'mt', 'sc', 'pi'], 6: ['bm', 'en', 'mt', 'sc', 'pi'] };
-const LOWER = { 4: 1, 6: 4 };
-const SUBLOW = { sc: 'am' };
+const YSUB = { 1: ['bm', 'en', 'mt', 'am', 'pi'], 2: ['bm', 'en', 'mt', 'sc', 'pi'], 3: ['bm', 'en', 'mt', 'sc', 'pi'], 4: ['bm', 'en', 'mt', 'sc', 'pi'], 5: ['bm', 'en', 'mt', 'sc', 'pi'], 6: ['bm', 'en', 'mt', 'sc', 'pi'] };
+/* The year below that has content loaded, for foundation chapters */
+const LOWER = {}; [2, 3, 4, 5, 6].forEach(y => { for (let l = y - 1; l >= 1; l--) if (D[l]) { LOWER[y] = l; break; } });
+const SUBLOW = { sc: 'am' }; /* only between Tahun 2+ Sains and Tahun 1 Alam dan Manusia */
+const lowSubj = (s, ly) => ly === 1 && SUBLOW[s] ? SUBLOW[s] : s;
 const TP = ['', 'TP1 Tahu', 'TP2 Tahu dan faham', 'TP3 Boleh buat', 'TP4 Boleh buat dengan beradab', 'TP5 Beradab terpuji', 'TP6 Beradab mithali'];
 
 /* Give every chapter an id */
@@ -34,7 +37,6 @@ const ownSubj = (s, y) => YSUB[y].find(k => k === s || SUBLOW[k] === s) || s;
 const chById = id => ALL[id];
 
 /* ---------- storage ---------- */
-const KEY = 'jomBelajar.v1';
 let DB = {};
 try { DB = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { DB = {}; }
 DB.set = Object.assign({ pin: '1234', dys: false, hc: false, rm: false, big: false, snd: true, sci: 'ms', auto: null }, DB.set || {});
@@ -55,7 +57,7 @@ const L = s => { if (typeof s !== 'string' || s.indexOf('||') < 0) return s; con
 const deepL = o => Array.isArray(o) ? o.map(deepL) : (o && typeof o === 'object') ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, deepL(v)])) : L(o);
 const chLang = ch => ch.subj === 'en' ? 'en' : (ch.subj === 'sc' && DB.set.sci === 'en') ? 'en' : 'ms';
 const AR_RE = /([؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿][؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿ً-ٟ\s]*)/g;
-const H = s => esc(L(String(s ?? ''))).replace(AR_RE, m => { const t = m.trimEnd(); return `<span class="ar" dir="rtl">${t}</span>${m.slice(t.length)}`; });
+const H = s => esc(L(String(s ?? '')).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0')).replace(AR_RE, m => { const t = m.trimEnd(); return `<span class="ar" dir="rtl">${t}</span>${m.slice(t.length)}`; });
 
 /* ---------- speech ---------- */
 const TTS = {
@@ -105,6 +107,9 @@ function avatar(kind, col, sz = 64) {
     sun: `<circle cx="32" cy="32" r="13" fill="#ffd43b"/>${Array.from({ length: 8 }, (_, i) => `<rect x="30" y="6" width="4" height="9" rx="2" fill="#ffd43b" transform="rotate(${i * 45} 32 32)"/>`).join('')}`,
     flower: `${Array.from({ length: 6 }, (_, i) => `<ellipse cx="32" cy="19" rx="7" ry="11" fill="#ffc9de" transform="rotate(${i * 60} 32 32)"/>`).join('')}<circle cx="32" cy="32" r="8" fill="#ffd43b"/>`,
     rocket: `<path d="M32 8c9 7 11 19 8 30H24c-3-11-1-23 8-30z" fill="#f1f3f5"/><circle cx="32" cy="24" r="5" fill="#74c0fc"/><path d="M24 38l-7 9 9-3zM40 38l7 9-9-3z" fill="#ff8787"/><path d="M28 40h8l-4 12z" fill="#ffd43b"/>`,
+    star: `<path d="M32 12l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#ffd43b"/>`,
+    moon: `<path d="M38 14a18 18 0 1 0 12 26 14 14 0 1 1-12-26z" fill="#fff3bf"/>`,
+    leaf: `<path d="M18 46C16 26 30 14 48 14c0 20-12 32-30 32z" fill="#b2f2bb"/><path d="M20 44L44 18" stroke="#2b8a3e" stroke-width="2.5"/>`,
     book: `<path d="M12 18c8-3 14-2 20 2v28c-6-4-12-5-20-2z" fill="#fff"/><path d="M52 18c-8-3-14-2-20 2v28c6-4 12-5 20-2z" fill="#e7f5ff"/><path d="M32 20v28" stroke="#495057" stroke-width="2"/>`
   }[kind];
   return `<svg class="av" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${col}"/>${body}</svg>`;
@@ -310,13 +315,13 @@ V.roles = () => {
       <g transform="translate(120 250)"><rect x="30" y="40" width="10" height="50" fill="#a0522d"/><circle cx="35" cy="30" r="38" fill="#37b24d"/><circle cx="20" cy="22" r="6" fill="#ff6b6b"/><circle cx="50" cy="36" r="6" fill="#ff6b6b"/></g>
       ${['A', 'ب', '3', 'B'].map((t, i) => `<text x="${520 + i * 72}" y="${250 + (i % 2) * 34}" font-size="54" font-weight="800" class="${t === 'ب' ? 'ar' : ''} float" fill="${['#e03131', '#0b7285', '#e67700', '#1971c2'][i]}" style="animation-delay:${i * 0.6}s">${t}</text>`).join('')}
     </svg>
-    <div class="hero-t"><h1>Jom Belajar</h1><p>Belajar sikit-sikit, setiap hari. Siapa yang belajar hari ini?</p></div>
+    <div class="hero-t"><h1>Jom Belajar</h1><p>${NAMED ? 'Belajar sikit-sikit, setiap hari. Siapa yang belajar hari ini?' : 'Belajar sikit-sikit, setiap hari. Pilih tahun kamu.'}</p></div>
   </section>
   <section class="band roles">
     ${me ? `<button class="cont" data-a="pick" data-id="${me.id}" style="--c:${me.col}">${avatar(me.av, me.col, 48)}<span><b>Teruskan sebagai ${esc(me.short)}</b><small>Peranti ini</small></span><span class="go">›</span></button>` : ''}
-    <div class="rgrid">${STU.map(s => { const p = P(s.id), m = Object.values(p.ch).filter(c => (c.days || []).length >= 3).length; return `<button class="rcard" data-a="pick" data-id="${s.id}" style="--c:${s.col}">${avatar(s.av, s.col, 76)}<span class="rn">${esc(s.name)}</span><span class="ry">Tahun ${s.year}</span><span class="rs">⭐ ${p.stars} · ${m} bab dikuasai</span></button>`; }).join('')}
+    <div class="rgrid">${STU.map(s => { const p = P(s.id), m = Object.values(p.ch).filter(c => (c.days || []).length >= 3).length; return `<button class="rcard" data-a="pick" data-id="${s.id}" style="--c:${s.col}">${avatar(s.av, s.col, 76)}<span class="rn">${esc(s.name)}</span><span class="ry">${NAMED ? `Tahun ${s.year}` : esc(s.cur)}</span><span class="rs">⭐ ${p.stars} · ${m} bab dikuasai</span></button>`; }).join('')}
       <button class="rcard tch" data-a="teacher" style="--c:#495057">${avatar('book', '#495057', 76)}<span class="rn">Cikgu / Ibu Bapa</span><span class="ry">Papan pemuka</span><span class="rs">Perlu PIN</span></button></div>
-    <p class="fine">Kemajuan disimpan dalam peranti ini. Tahun 1 mengikut Kurikulum Persekolahan 2027; Tahun 4 dan 6 mengikut KSSR Semakan.</p>
+    <p class="fine">Kemajuan disimpan dalam peranti ini. Tahun 1 mengikut Kurikulum Persekolahan 2027; tahun lain mengikut KSSR Semakan.</p>
   </section>`;
 };
 
@@ -325,7 +330,7 @@ V.home = () => {
   const s = stu(cur.sid), p = P(s.id), y = s.year, ms = mission(s.id), due = dueRev(p).length;
   const hr = new Date().getHours(), greet = 'Assalamualaikum';
   app.innerHTML = bar(s.name) + `<section class="band me">
-    <div class="me-l"><h1>${greet}, ${esc(s.short)}!</h1><p class="lead">Tahun ${y} · ${s.cur}. ${p.streak.n > 1 ? `Sudah ${p.streak.n} hari berturut-turut. Teruskan!` : 'Misi hari ini cuma 10 hingga 15 minit.'}</p>
+    <div class="me-l"><h1>${NAMED ? `${greet}, ${esc(s.short)}!` : `${greet}!`}</h1><p class="lead">Tahun ${y} · ${s.cur} · ⭐ ${p.stars} bintang. ${p.streak.n > 1 ? `Sudah ${p.streak.n} hari berturut-turut. Teruskan!` : 'Misi hari ini cuma 10 hingga 15 minit.'}</p>
       <div class="mission"><h2>Misi hari ini</h2>${ms.length ? ms.map((m, i) => `<button class="mi${p.done.d === today() && p.done.k.includes(m.k) ? ' ok' : ''}" data-a="${m.a}" data-id="${m.id || ''}" data-tab="${m.tab || ''}"><span class="mn">${p.done.d === today() && p.done.k.includes(m.k) ? '✓' : i + 1}</span><span><b>${H(m.t)}</b><small>${esc(m.s)}</small></span><span class="go">›</span></button>`).join('') : '<p>Semua bab sudah dikuasai. MasyaAllah!</p>'}</div></div>
     <div class="me-r">${tree(p, s.col)}<p class="cap">${Object.keys(p.ch).length ? 'Pokok ilmu kamu: daun hijau tua = bab dikuasai, hijau muda = sedang belajar.' : 'Pokok ilmu kamu. Daun pertama akan tumbuh bila kamu mula belajar.'}</p></div></section>
   <section class="band"><h2 class="h2">Subjek</h2><div class="sgrid">${YSUB[y].map(k => { const list = chs(y, k), m = list.filter(c => status(p, c.id) === 'done').length, l = list.filter(c => status(p, c.id) === 'learn').length; return `<button class="scard" data-a="subj" data-s="${k}" style="--c:${SUB[k].c}">${subIcon(SUB[k].ic)}<span class="sn">${SUB[k].n}</span><span class="sp"><i style="width:${list.length ? (m / list.length * 100) : 0}%"></i><i class="l" style="width:${list.length ? (l / list.length * 100) : 0}%"></i></span><span class="sm">${m}/${list.length} bab dikuasai</span></button>`; }).join('')}</div>
@@ -336,7 +341,7 @@ V.home = () => {
 /* ---------- 3. subject map ---------- */
 V.subj = ({ s: s0 }) => {
   const st = stu(cur.sid), p = P(st.id), y = st.year, s = ownSubj(s0, y), list = chs(y, s), plc = p.plc[s] || {}, nx = nextCh(st.id, s);
-  const lowY = LOWER[y], lowS = SUBLOW[s] || s, hasLow = lowY && chs(lowY, lowS).length;
+  const lowY = LOWER[y], lowS = lowSubj(s, lowY), hasLow = lowY && chs(lowY, lowS).length;
   const base = (plc.base || []).map(chById).filter(Boolean);
   const node = (c, i, tag) => { const stt = status(p, c.id), d = (p.ch[c.id] || {}).days || []; return `<button class="node ${stt}${nx && nx.id === c.id ? ' next' : ''}" data-a="ch" data-id="${c.id}" style="--off:${Math.round(Math.sin(i * 1.1) * 18)}%"><span class="nc">${stt === 'done' ? '✓' : (tag || i + 1)}</span><span class="nt"><b>${H(c.t)}</b><small>${stt === 'done' ? 'Dikuasai' : stt === 'learn' ? `Sedang belajar · ${d.length}/3 hari` : 'Belum mula'}${nx && nx.id === c.id ? ' · ⭐ Mula di sini' : ''}</small></span><span class="go">›</span></button>`; };
   app.innerHTML = bar(SUB[s].n) + `<section class="band sh" style="--c:${SUB[s].c}">${subIcon(SUB[s].ic)}<div><h1>${SUB[s].n}</h1><p>Tahun ${y} · ${list.length} bab · ${list.filter(c => status(p, c.id) === 'done').length} dikuasai${s === 'sc' ? ' · BM & English' : ''}</p></div></section>
@@ -361,7 +366,7 @@ V.ch = ({ id, tab = 'map', node }) => {
     <section class="band" id="tabc"></section>` + recallBtn();
   const host = $('#tabc');
   if (tab === 'map') {
-    host.innerHTML = `<div class="mm-wrap"><div class="mm">${mindmapSvg(ch)}</div><div class="mmd" id="mmd"><p class="note">Sentuh setiap kotak untuk belajar. ${autoRead() ? '' : '🔊 akan bacakan untuk kamu.'}</p><div class="mml">${ch.n.map((n, i) => `<button class="mmi" data-a="node" data-i="${i}"><b>${H(n[0])}</b></button>`).join('')}</div></div></div>`;
+    host.innerHTML = `<div class="mm-wrap"><div class="mm">${mindmapSvg(ch)}</div><div class="mmd"><p class="note">Sentuh setiap kotak untuk belajar. Tekan 🔊 untuk dengar.</p><div class="mml">${ch.n.map((n, i) => `<button class="mmi" data-a="node" data-i="${i}"><b>${H(n[0])}</b></button>`).join('')}</div><div id="mmd"></div></div></div>`;
     if (node != null) showNode(ch, node);
   }
   if (tab === 'learn') {
@@ -384,15 +389,19 @@ function mindmapSvg(ch) {
   n.forEach((t, i) => {
     const a = -Math.PI / 2 + i * 2 * Math.PI / k, x = cx + 138 * Math.cos(a), y = cy + 92 * Math.sin(a);
     m += `<path d="M${cx} ${cy}Q${(cx + x) / 2 + 12 * Math.sin(a)} ${(cy + y) / 2 - 12 * Math.cos(a)} ${x} ${y}" class="br nw-d" style="--len:200;stroke:${col};animation-delay:${(0.3 + i * 0.35).toFixed(2)}s"/>`;
-    const lines = window.JBAnim.wrap(L(t[0]), 13).slice(0, 2);
-    g += `<g class="mn nw" data-a="node" data-i="${i}" style="animation-delay:${(0.5 + i * 0.35).toFixed(2)}s" tabindex="0" role="button" aria-label="${esc(L(t[0]))}"><rect x="${x - 58}" y="${y - 24}" width="116" height="48" rx="14" style="stroke:${col}"/>${lines.map((l, j) => `<text x="${x}" y="${y + (j - (lines.length - 1) / 2) * 16}" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="800"${isAr(l) ? ' class="ar" direction="rtl"' : ''}>${esc(l)}</text>`).join('')}</g>`;
+    let lines = window.JBAnim.wrap(L(t[0]), 14), fs = 14, lh = 16;
+    if (lines.length > 2) { lines = window.JBAnim.wrap(L(t[0]), 17); fs = 12; lh = 13.5; }
+    const bh = Math.max(48, lines.length * lh + 16);
+    g += `<g class="mn nw" data-a="node" data-i="${i}" style="animation-delay:${(0.5 + i * 0.35).toFixed(2)}s" tabindex="0" role="button" aria-label="${esc(L(t[0]))}"><rect x="${x - 60}" y="${y - bh / 2}" width="120" height="${bh}" rx="14" style="stroke:${col}"/>${lines.map((l, j) => `<text x="${x}" y="${y + (j - (lines.length - 1) / 2) * lh}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="800"${isAr(l) ? ' class="ar" direction="rtl"' : ''}>${esc(l)}</text>`).join('')}</g>`;
   });
-  const tl = window.JBAnim.wrap(L(ch.t), 15).slice(0, 3);
-  return `<svg viewBox="0 0 400 270" class="stage mmsvg" role="img" aria-label="Peta minda ${esc(L(ch.t))}">${m}<g class="nw"><ellipse cx="${cx}" cy="${cy}" rx="72" ry="38" fill="${col}"/>${tl.map((l, j) => `<text x="${cx}" y="${cy + (j - (tl.length - 1) / 2) * 16}" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="800" style="fill:#fff;stroke:none">${esc(l)}</text>`).join('')}</g>${g}</svg>`;
+  let tl = window.JBAnim.wrap(L(ch.t), 15), tf = 14, tlh = 16;
+  if (tl.length > 3) { tl = window.JBAnim.wrap(L(ch.t), 19); tf = 12; tlh = 13.5; }
+  const ry = Math.max(38, tl.length * tlh / 2 + 12);
+  return `<svg viewBox="0 0 400 270" class="stage mmsvg" role="img" aria-label="Peta minda ${esc(L(ch.t))}">${m}<g class="nw"><ellipse cx="${cx}" cy="${cy}" rx="78" ry="${ry}" fill="${col}"/>${tl.map((l, j) => `<text x="${cx}" y="${cy + (j - (tl.length - 1) / 2) * tlh}" text-anchor="middle" dominant-baseline="middle" font-size="${tf}" font-weight="800" style="fill:#fff;stroke:none">${esc(l)}</text>`).join('')}</g>${g}</svg>`;
 }
 function showNode(ch, i) {
   const n = ch.n[i].map(L), box = $('#mmd'); if (!box) return;
-  document.querySelectorAll('.mn').forEach(e => e.classList.toggle('sel', +e.dataset.i === i));
+  document.querySelectorAll('.mn, .mmi').forEach(e => e.classList.toggle('sel', +e.dataset.i === i));
   box.innerHTML = `<div class="nodecard" style="--c:${SUB[ch.subj].c}"><p class="kick">${i + 1} daripada ${ch.n.length}</p><h2>${H(n[0])}</h2><p class="big">${H(n[1])}</p>${n[2] ? `<p class="ex"><b>${ch.subj === 'en' ? 'Example' : 'Contoh'}:</b> ${H(n[2])}</p>` : ''}<div class="row"><button class="btn ghost" data-a="speak" data-t="${esc(n.join('. '))}">🔊 Dengar</button><button class="btn ghost" data-a="tab" data-tab="learn">🎬 Tonton animasi</button>${i < ch.n.length - 1 ? `<button class="btn" data-a="node" data-i="${i + 1}">Seterusnya ›</button>` : `<button class="btn" data-a="tab" data-tab="learn">Belajar ›</button>`}</div></div>`;
   if (autoRead()) TTS.say(n.join('. '), chLang(ch));
 }
@@ -493,7 +502,7 @@ function placementItems(s) {
   const pickCh = (list, max) => { if (list.length <= max) return list; const out = []; for (let k = 0; k < max; k++) out.push(list[Math.round(k * (list.length - 1) / (max - 1))]); return out; };
   const qOf = c => (c.g && genQ(c)) || normQ(c, 0);
   const ownI = pickCh(own, 8).map(qOf).filter(Boolean);
-  const ly = LOWER[y], ls = SUBLOW[s] || s;
+  const ly = LOWER[y], ls = lowSubj(s, ly);
   const lowI = ly ? pickCh(chs(ly, ls), 5).map(qOf).filter(Boolean) : [];
   return { items: ownI, low: lowI };
 }
@@ -505,7 +514,7 @@ function prereq(ch) {
   if (ch.pre && chById(ch.pre)) return chById(ch.pre);
   if (ch.idx > 0) return chs(ch.year, ch.subj)[ch.idx - 1];
   const ly = LOWER[ch.year]; if (!ly) return null;
-  const l = chs(ly, SUBLOW[ch.subj] || ch.subj); return l[Math.min(l.length - 1, Math.max(0, ch.idx))] || null;
+  const l = chs(ly, lowSubj(ch.subj, ly)); return l[Math.min(l.length - 1, Math.max(0, ch.idx))] || null;
 }
 function openRecall() {
   const ctx = cur.recallCtx; if (!ctx) return;
@@ -568,7 +577,9 @@ function gamePicker(host, ch) {
 }
 function pairsOf(ch) {
   if (ch.p) return ch.p.map(x => x.map(L));
-  return ch.n.filter(n => n[2]).map(n => [L(n[0]), L(n[2]).split(/[,;.]/)[0].slice(0, 22)]);
+  const ps = ch.n.filter(n => n[2]).map(n => [L(n[0]), L(n[2])]);
+  const short = ps.filter(p => p[0].length + p[1].length <= 60);
+  return short.length >= 2 ? short : ps;
 }
 function gameMem(host, ch) {
   const k = stu(cur.sid).year === 1 ? 3 : 4, ps = pairsOf(ch).sort(() => Math.random() - 0.5).slice(0, k);
@@ -634,7 +645,7 @@ V.settings = () => {
     ${tg('rm', 'Kurangkan animasi', 'Gambar terus muncul tanpa bergerak')}
     ${st && st.year >= 4 ? `<label class="tg"><input type="checkbox" id="set-sci" data-set="sci"${s.sci === 'en' ? ' checked' : ''}><span><b>Sains dalam English</b><small>Science in English (Dwibahasa)</small></span></label>` : ''}
     ${st ? `<h2 class="h2">Hantar kemajuan kepada cikgu</h2><p class="note">Setiap murid guna peranti sendiri. Tekan butang ini, kemudian hantar kod kepada cikgu (contohnya melalui WhatsApp). Cikgu tampal kod di papan pemuka.</p><button class="btn" data-a="export">Buat kod kemajuan</button><div id="exp"></div>
-    <h2 class="h2">Peranti ini</h2><label class="tg"><input type="checkbox" id="set-me" data-me="1"${DB.me === st.id ? ' checked' : ''}><span><b>Peranti ini milik ${esc(st.short)}</b><small>Laman pertama akan tunjuk butang "Teruskan sebagai ${esc(st.short)}"</small></span></label>` : ''}
+    <h2 class="h2">Peranti ini</h2><label class="tg"><input type="checkbox" id="set-me" data-me="1"${DB.me === st.id ? ' checked' : ''}><span><b>Peranti ini ${NAMED ? 'milik' : 'untuk'} ${esc(st.short)}</b><small>Laman pertama akan tunjuk butang "Teruskan sebagai ${esc(st.short)}"</small></span></label>` : ''}
   </section>`;
 };
 function exportCode(id) {
@@ -675,7 +686,7 @@ V.report = ({ id }) => {
   const s = stu(id), imp = DB.imp[id], p = cur.src && cur.src[id] === 'imp' && imp ? imp.p : P(id), y = s.year;
   const wk = Array.from({ length: 7 }, (_, i) => addDays(today(), -i)), from = wk[6];
   const qs = (p.hist || []).filter(h => h.d >= from), mins = Math.round(wk.reduce((a, d) => a + ((p.time || {})[d] || 0), 0) / 60);
-  const lines = [`LAPORAN MINGGUAN: ${s.name} (Tahun ${y})`, `Tempoh: ${from} hingga ${today()}`, `Masa belajar: ${mins} minit · Kuiz: ${qs.length} · Bintang: ${p.stars || 0} · Hari berturut: ${(p.streak || {}).n || 0}`, ''];
+  const lines = [`LAPORAN MINGGUAN: ${s.name}${NAMED ? ` (Tahun ${y})` : ''}`, `Tempoh: ${from} hingga ${today()}`, `Masa belajar: ${mins} minit · Kuiz: ${qs.length} · Bintang: ${p.stars || 0} · Hari berturut: ${(p.streak || {}).n || 0}`, ''];
   YSUB[y].forEach(k => {
     const list = chs(y, k), m = list.filter(c => ((p.ch || {})[c.id] || {}).days && p.ch[c.id].days.length >= 3).length, sq = qs.filter(h => chById(h.ch) && chById(h.ch).subj === (k) || (chById(h.ch) && chById(h.ch).subj === SUBLOW[k]));
     const avg = sq.length ? Math.round(sq.reduce((a, h) => a + h.sc / h.n, 0) / sq.length * 100) : null, tp = tpFor(p, y, k);

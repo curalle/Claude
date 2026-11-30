@@ -16,7 +16,7 @@ function T(x, y, s, o = {}) {
 }
 function wrap(s, n) {
   const out = []; let line = '';
-  String(s).split(/\s+/).forEach(w => {
+  String(s).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').split(/[ \t\n]+/).forEach(w => {
     if ((line + ' ' + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim();
   });
   if (line) out.push(line);
@@ -217,7 +217,7 @@ tpl.blend = p => {
   const s = Seq(), parts = p.parts, n = parts.length, bw = Math.min(90, 340 / n - 14), x0 = 200 - (n * (bw + 14) - 14) / 2;
   parts.forEach((pt, i) => {
     const x = x0 + i * (bw + 14);
-    s.step(pt + '.', `<g class="nw"><rect x="${x}" y="36" width="${bw}" height="60" rx="14" class="syl s${i % 3}"/>${T(x + bw / 2, 66, pt, { s: 30, w: 800 })}</g>`);
+    s.step(pt + '.', `<g class="nw"><rect x="${x}" y="36" width="${bw}" height="60" rx="14" class="syl s${i % 3}"/>${T(x + bw / 2, 66, pt, { s: Math.min(30, (bw - 10) / (pt.length * 0.62)), w: 800 })}</g>`);
   });
   s.step(parts.join(' + ') + ', ' + W('so') + ' ' + p.w + '.', T(200, 140, p.w, { s: 50, w: 800, c: 'nw-s acc' }));
   if (p.e) s.step((p.say || p.w) + '.', T(200, 205, p.e, { s: 46, c: 'nw' }));
@@ -230,7 +230,7 @@ tpl.trace = p => {
   ls.forEach((l, i) => {
     s.reset('');
     const sz = l.length > 2 ? 90 : 140, ar = isAr(l);
-    s.step((p.say ? p.say[i] : l) + (ex[i] && ex[i].toLowerCase() !== (p.say ? p.say[i] : l).toLowerCase() ? ', ' + W('like') + ' ' + ex[i].replace(/\p{Extended_Pictographic}/gu, '') : '') + '.',
+    s.step((p.say ? p.say[i] : l) + (ex[i] && ex[i].toLowerCase() !== (p.say ? p.say[i] : l).toLowerCase() ? ', ' + W('like') + ' ' + ex[i].replace(/\p{Extended_Pictographic}/gu, '').trim() : '') + '.',
       `<text x="200" y="${ar ? 118 : 112}" font-size="${sz}" text-anchor="middle" dominant-baseline="middle" class="trace nw-d${ar ? ' ar' : ''}" style="--len:1400"${ar ? ' direction="rtl"' : ''}>${esc(l)}</text>` +
       `<text x="200" y="${ar ? 118 : 112}" font-size="${sz}" text-anchor="middle" dominant-baseline="middle" class="tfill${ar ? ' ar' : ''}"${ar ? ' direction="rtl"' : ''}>${esc(l)}</text>` +
       (ex[i] ? T(200, 214, ex[i], { s: 22, w: 700, c: 'nw' }) : ''), false);
@@ -245,7 +245,8 @@ tpl.cycle = p => {
   const arrow = (i, j) => { const [x1, y1] = P(i), [x2, y2] = P(j); const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), k = 34 / L; return `<path d="M${x1 + dx * k} ${y1 + dy * k}L${x2 - dx * k} ${y2 - dy * k}" class="nw-d arc" marker-end="url(#ah)" style="--len:${L}"/>`; };
   it.forEach((t, i) => {
     const [x, y] = P(i);
-    s.step(t[1] + '.', (i === 0 ? ARROW + (p.c ? T(200, 120, p.c, { s: 15, w: 800, c: 'mut' }) : '') : arrow(i - 1, i)) + `<g class="nw">${T(x, y - 8, t[0], { s: 28 })}${T(x, y + 20, t[1], { s: 13, w: 700 })}</g>`);
+    const lx = Math.max(52, Math.min(348, x));
+    s.step(t[1] + '.', (i === 0 ? ARROW + (p.c ? T(200, 120, p.c, { s: 15, w: 800, c: 'mut' }) : '') : arrow(i - 1, i)) + `<g class="nw">${T(x, y - 8, t[0], { s: 28 })}${TW(lx, y + (wrap(t[1], 16).length > 1 ? (y > 170 ? 14 : 27) : 20), t[1], 16, { s: 13, w: 700 })}</g>`);
   });
   s.step(p.end || W('again'), arrow(n - 1, 0));
   return s.steps;
@@ -257,7 +258,7 @@ tpl.steps = p => {
   const cw = 380 / cols - 8, ch = rows > 1 ? 100 : 130;
   it.forEach((t, i) => {
     const r = Math.floor(i / cols), c = i % cols, x = 14 + c * (cw + 8), y = rows > 1 ? 14 + r * 112 : 50;
-    s.step(`${W('step')} ${i + 1}: ${t[1]}.`, `<g class="nw"><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="14" class="card"/><circle cx="${x + 16}" cy="${y + 16}" r="12" class="num"/>${T(x + 16, y + 17, i + 1, { s: 13, w: 800, f: '#fff' })}${T(x + cw / 2, y + ch * 0.42, t[0], { s: 26 })}${TW(x + cw / 2, y + ch * 0.78, t[1], Math.max(8, Math.floor(cw / 8)), { s: 12, w: 700 })}</g>`);
+    s.step(`${W('step')} ${i + 1}: ${t[1]}.`, `<g class="nw"><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="14" class="card"/><circle cx="${x + 16}" cy="${y + 16}" r="12" class="num"/>${T(x + 16, y + 17, i + 1, { s: 13, w: 800, f: '#fff' })}${T(x + cw / 2, y + ch * 0.42, t[0], { s: 26 })}${TW(x + cw / 2, y + ch * 0.78, t[1], Math.max(8, Math.floor(cw / 8)), { s: Math.min(12, (cw - 8) / (Math.max(...t[1].split(/\s+/).map(w => w.length)) * 0.64)), w: 700 })}</g>`);
   });
   return s.steps;
 };
@@ -336,9 +337,9 @@ tpl.sentence = p => {
 
 /* Timeline */
 tpl.timeline = p => {
-  const s = Seq(), it = p.it, n = it.length, X = i => 40 + i * (320 / Math.max(1, n - 1));
+  const s = Seq(), it = p.it, n = it.length, X = i => 52 + i * (296 / Math.max(1, n - 1));
   s.step(p.t || W('tl'), `<line x1="20" y1="120" x2="380" y2="120" class="ln" marker-end="url(#ah)"/>` + ARROW);
-  it.forEach((t, i) => s.step(`${t[0]}: ${t[1]}.`, `<g class="nw"><circle cx="${X(i)}" cy="120" r="9" class="dot"/>${T(X(i), i % 2 ? 160 : 82, t[0], { s: 15, w: 800 })}${TW(X(i), i % 2 ? 196 : 44, t[1], 14, { s: 12 })}</g>`));
+  it.forEach((t, i) => s.step(`${t[0]}: ${t[1]}.`, `<g class="nw"><circle cx="${X(i)}" cy="120" r="9" class="dot"/>${T(X(i), i % 2 ? 160 : 82, t[0], { s: 15, w: 800 })}${TW(X(i), i % 2 ? 196 : 44, t[1], n > 4 ? 12 : 16, { s: 12 })}</g>`));
   return s.steps;
 };
 
@@ -380,12 +381,18 @@ tpl.percent = p => {
 };
 
 /* Matching pairs with lines */
+function pbox(x, y, w, h, t, cls) {
+  const ar = isAr(t), ls = ar ? [t] : wrap(t, 19), fs = ar ? 24 : ls.length > 1 ? 13 : t.length > 16 ? 14 : 16, lh = fs * 1.15;
+  return `<rect x="${x}" y="${y - h / 2}" width="${w}" height="${h}" rx="10" class="syl ${cls}"/>` + ls.map((l, j) => T(x + w / 2, y + (j - (ls.length - 1) / 2) * lh, l, { s: fs, w: 800 })).join('');
+}
 tpl.pairs = p => {
-  const s = Seq(), it = p.it, n = it.length, gap = Math.min(46, 200 / n), y0 = 120 - (n - 1) * gap / 2;
-  if (p.h) s.step(p.h.join(W('and')) + '.', T(90, 16, p.h[0], { s: 14, w: 800, c: 'mut' }) + T(310, 16, p.h[1], { s: 14, w: 800, c: 'mut' }));
+  const s = Seq(), it = p.it, n = it.length, gap = Math.min(46, 200 / n), y0 = 124 - (n - 1) * gap / 2;
+  const need = it.some(t => !isAr(t[0]) && wrap(t[0], 19).length > 1 || !isAr(t[1]) && wrap(t[1], 19).length > 1);
+  const h = need ? Math.min(gap - 4, 40) : Math.min(gap - 6, 34);
+  if (p.h) s.step(p.h.join(W('and')) + '.', T(98, 14, p.h[0], { s: 14, w: 800, c: 'mut' }) + T(302, 14, p.h[1], { s: 14, w: 800, c: 'mut' }));
   it.forEach((t, i) => {
     const y = y0 + i * gap;
-    s.step(`${t[0]}: ${t[1]}.`, `<g class="nw"><rect x="20" y="${y - 17}" width="140" height="34" rx="10" class="syl s0"/>${T(90, y, t[0], { s: isAr(t[0]) ? 24 : 16, w: 800 })}</g><path d="M162 ${y}H238" class="arc nw-d" style="--len:80"/><g class="nw"${dl(3)}><rect x="240" y="${y - 17}" width="140" height="34" rx="10" class="syl s1"/>${T(310, y, t[1], { s: isAr(t[1]) ? 24 : 15, w: 800 })}</g>`);
+    s.step(`${t[0]}: ${t[1]}.`, `<g class="nw">${pbox(8, y, 180, h, t[0], 's0')}</g><path d="M190 ${y}H210" class="arc nw-d" style="--len:30"/><g class="nw"${dl(3)}>${pbox(212, y, 180, h, t[1], 's1')}</g>`);
   });
   return s.steps;
 };
