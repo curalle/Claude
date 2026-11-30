@@ -297,6 +297,22 @@ html.rm .bal{animation:none!important;bottom:auto;top:30%}
 .binb{min-height:110px;border-radius:0 0 30px 30px;font-weight:800;font-size:1.15rem;padding:12px;border:4px solid}
 .binb.b0{background:var(--warmbg);border-color:var(--warm)}.binb.b1{background:color-mix(in srgb,#1971c2 14%,var(--card));border-color:#1971c2}
 .binb.good{background:var(--goodbg);border-color:var(--good)}.binb.wob{animation:wob .5s}
+/* reward arcade */
+.ticket{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:center;max-width:620px;margin:22px auto 0;padding:16px 18px;border-radius:22px;background:var(--warmbg);border:3px dashed var(--warm);text-align:left}
+.ticket b{display:block;font-size:1.15rem}.ticket small{color:var(--mut)}
+.tk{font-size:2.4rem;line-height:1}
+.arcb{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(90deg,#5f3dc4,#d6336c);color:#fff;text-align:left;box-shadow:0 5px 0 #3b1f8f}
+.arcb b{display:block;font-size:1.2rem}.arcb small{opacity:.9}.arcb .go{color:#fff}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:10px}
+.acard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border-radius:22px;background:var(--card);border:3px solid var(--line);text-align:left;box-shadow:0 5px 0 var(--line)}
+.acard[aria-disabled=true]{opacity:.55}
+.ae{font-size:2.8rem;line-height:1.1}.acard b{font-size:1.2rem}.acard small{color:var(--mut)}
+.ab{margin-top:6px;font-weight:800;font-size:.9rem;color:var(--acc)}
+.arc{background:#111;border-radius:22px;padding:8px;overflow:hidden}
+.arc canvas{display:block;border-radius:16px;touch-action:none;margin:0 auto}
+.arc-top{display:flex;align-items:center;gap:14px;padding:4px 6px 8px;color:#fff;font-size:1.1rem}
+.arc-top .ib{margin-left:auto;background:#333;border-color:#555;color:#fff}
+.arc-help{color:#ccc;font-size:.9rem;margin:8px 6px 2px}
 /* settings & teacher */
 .tg{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;background:var(--card);border:2px solid var(--line);margin-top:10px;cursor:pointer}
 .tg input{width:28px;height:28px;flex:none;accent-color:var(--me)}
@@ -344,5 +360,6 @@ html.rm .stage .tfill{opacity:1}
 <script src="data-t4.js"></script>
 <script src="data-t5.js"></script>
 <script src="data-t6.js"></script>
+<script src="games.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>

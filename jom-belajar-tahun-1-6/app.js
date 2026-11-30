@@ -47,7 +47,12 @@ const save = () => { clearTimeout(saveT); saveT = setTimeout(flush, 150); };
 /* Never lose the last change when the page is closed, reloaded or put in the background */
 window.addEventListener('pagehide', () => { if (saveT) flush(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && saveT) flush(); });
-const P = id => (DB.st[id] = Object.assign({ ch: {}, rev: [], plc: {}, stars: 0, streak: { d: '', n: 0 }, time: {}, recall: {}, replay: {}, badges: [], assign: [], hist: [], done: { d: '', k: [] } }, DB.st[id] || {}));
+const P = id => {
+  /* Fill in missing fields in place, so every reference to a child's progress stays the same object */
+  const d = { tickets: 0, best: {}, ch: {}, rev: [], plc: {}, stars: 0, streak: { d: '', n: 0 }, time: {}, recall: {}, replay: {}, badges: [], assign: [], hist: [], done: { d: '', k: [] } }, o = DB.st[id] || (DB.st[id] = {});
+  for (const k in d) if (o[k] === undefined) o[k] = d[k];
+  return o;
+};
 const stu = id => STU.find(s => s.id === id);
 
 /* ---------- dates ---------- */
@@ -277,12 +282,12 @@ const stopPlayers = () => { players.forEach(p => p.stop()); players.clear(); sto
 const cur = { sid: null, view: 'roles', args: {} };
 const hist = [];
 function go(view, args = {}, push = true) {
-  stopPlayers(); closeSheet();
+  stopPlayers(); closeSheet(); if (cur.game) { cur.game.stop(); cur.game = null; }
   if (push && cur.view) hist.push({ view: cur.view, args: cur.args });
   if (hist.length > 30) hist.shift();
   cur.view = view; cur.args = args; render(); window.scrollTo(0, 0);
 }
-function back() { stopPlayers(); closeSheet(); const h = hist.pop(); if (h) { cur.view = h.view; cur.args = h.args; render(); window.scrollTo(0, 0); } else go('roles', {}, false); }
+function back() { stopPlayers(); closeSheet(); if (cur.game) { cur.game.stop(); cur.game = null; } const h = hist.pop(); if (h) { cur.view = h.view; cur.args = h.args; render(); window.scrollTo(0, 0); } else go('roles', {}, false); }
 function render() { applySettings(); (V[cur.view] || V.roles)(cur.args); }
 const V = {};
 
@@ -339,6 +344,7 @@ V.home = () => {
     <div class="me-r">${tree(p, s.col)}<p class="cap">${Object.keys(p.ch).length ? 'Pokok ilmu kamu: daun hijau tua = bab dikuasai, hijau muda = sedang belajar.' : 'Pokok ilmu kamu. Daun pertama akan tumbuh bila kamu mula belajar.'}</p></div></section>
   <section class="band"><h2 class="h2">Subjek</h2><div class="sgrid">${YSUB[y].map(k => { const list = chs(y, k), m = list.filter(c => status(p, c.id) === 'done').length, l = list.filter(c => status(p, c.id) === 'learn').length; return `<button class="scard" data-a="subj" data-s="${k}" style="--c:${SUB[k].c}">${subIcon(SUB[k].ic)}<span class="sn">${SUB[k].n}</span><span class="sp"><i style="width:${list.length ? (m / list.length * 100) : 0}%"></i><i class="l" style="width:${list.length ? (l / list.length * 100) : 0}%"></i></span><span class="sm">${m}/${list.length} bab dikuasai</span></button>`; }).join('')}</div>
   ${due ? `<button class="revb" data-a="review">🔁 ${due} soalan perlu diulang kaji hari ini <span class="go">›</span></button>` : ''}
+  <button class="arcb" data-a="arcade"><span class="tk">🎮</span><span><b>Arked Ganjaran</b><small>${p.tickets ? `${p.tickets} tiket sedia untuk dimain` : 'Habiskan satu kuiz untuk dapat tiket'}</small></span><span class="go">›</span></button>
   <h2 class="h2">Lencana</h2><div class="badges">${Object.keys(BADGES).map(k => `<span class="bdg${p.badges.includes(k) ? ' got' : ''}" title="${BADGES[k][0]}"><b>${BADGES[k][1]}</b>${BADGES[k][0]}</span>`).join('')}</div></section>`;
 };
 
@@ -496,7 +502,9 @@ function finishQuiz() {
   save();
   const mode = Q.mode; Q = null;
   stopPlayers();
-  app.innerHTML = bar('Keputusan') + `<section class="band result">${html}</section>`;
+  p.tickets = (p.tickets || 0) + 1; save();
+  const ticket = `<div class="ticket"><span class="tk">🎟️</span><div><b>Kamu dapat 1 tiket permainan!</b><small>Tiket ada: ${p.tickets}. Satu tiket = satu permainan 45 saat.</small></div><button class="btn big" data-a="arcade">🎮 Main sekarang</button></div>`;
+  app.innerHTML = bar('Keputusan') + `<section class="band result">${html}${ticket}</section>`;
   hist.push({ view: 'home', args: {} });
   cur.view = 'result'; cur.args = { mode };
 }
@@ -637,6 +645,25 @@ function gameSort(host, ch) {
 }
 
 /* ---------- settings & export ---------- */
+/* ---------- reward arcade ---------- */
+V.arcade = () => {
+  const p = P(cur.sid), G = window.JBGames;
+  app.innerHTML = bar('Arked Ganjaran') + `<section class="band"><h1>Arked Ganjaran</h1><p class="lead">${p.tickets ? `Kamu ada <b>${p.tickets} tiket</b>. Pilih satu permainan.` : 'Tiada tiket lagi. Habiskan satu kuiz, ulang kaji atau ujian titik mula untuk mendapat tiket.'}</p>
+    <div class="agrid">${G.LIST.map(g => `<button class="acard" data-a="playgame" data-g="${g.id}"${p.tickets ? '' : ' aria-disabled="true"'}><span class="ae">${g.icon}</span><b>${esc(g.name)}</b><small>${esc(g.desc)}</small><span class="ab">Rekod: ${(p.best || {})[g.id] || 0} ⭐</span></button>`).join('')}</div>
+    <p class="note">Setiap permainan 45 saat. Belajar dahulu, kemudian main. 😊</p></section>`;
+};
+V.playgame = ({ g }) => {
+  const p = P(cur.sid), G = window.JBGames, info = G.LIST.find(x => x.id === g);
+  app.innerHTML = bar(info.name) + `<section class="band narrow"><div id="arcade"></div><div id="aresult"></div></section>`;
+  cur.game = G.play($('#arcade'), g, (score, done) => {
+    if (!$('#aresult')) return;
+    p.best = p.best || {}; const rec = score > (p.best[g] || 0); if (rec) p.best[g] = score; p.stars += Math.min(5, Math.floor(score / 5)); flush();
+    if (rec && score > 0) { tone('win'); confetti(); }
+    $('#aresult').innerHTML = `<div class="result"><h2>${done ? 'Masa tamat!' : 'Permainan dihentikan'}</h2><p class="score">${score}</p><p class="lead">${rec && score ? 'Rekod baharu! 🏆' : `Rekod kamu: ${p.best[g] || 0}`}${score >= 5 ? ` · +${Math.min(5, Math.floor(score / 5))} ⭐` : ''}</p><div class="row center">${p.tickets ? `<button class="btn" data-a="arcade">Main lagi (${p.tickets} tiket)</button>` : ''}<button class="btn big" data-a="home">Sambung belajar ›</button></div></div>`;
+    $('#aresult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+};
+
 V.settings = () => {
   const st = stu(cur.sid), s = DB.set;
   const tg = (k, l, d) => `<label class="tg"><input type="checkbox" id="set-${k}" data-set="${k}"${s[k] ? ' checked' : ''}><span><b>${l}</b><small>${d}</small></span></label>`;
@@ -736,6 +763,8 @@ const A = {
   skipplc: d => { P(cur.sid).plc[d.s] = { done: 1, start: chs(stu(cur.sid).year, d.s)[0].id, base: [], skip: 1 }; save(); render(); },
   game: d => { const ch = chById(cur.args.id), h = $('#game'); document.querySelectorAll('.gcard').forEach(g => g.classList.toggle('on', g.dataset.g === d.g)); ({ mem: gameMem, bal: gameBal, sort: gameSort })[d.g](h, ch); h.scrollIntoView({ behavior: DB.set.rm ? 'auto' : 'smooth', block: 'start' }); },
   settings: () => go('settings'),
+  arcade: () => go('arcade'),
+  playgame: d => { const p = P(cur.sid); if (!(p.tickets > 0)) return toast('Habiskan satu kuiz untuk dapat tiket.'); p.tickets--; flush(); go('playgame', { g: d.g }); },
   export: () => { const c = exportCode(cur.sid); $('#exp').innerHTML = `<textarea readonly rows="4" id="expc">${esc(c)}</textarea><div class="row"><button class="btn sm" data-a="copyexp">Salin kod</button><a class="btn ghost sm" href="https://wa.me/?text=${encodeURIComponent('Kod kemajuan Jom Belajar (' + stu(cur.sid).short + '): ' + c)}" target="_blank" rel="noopener">Hantar ke WhatsApp</a></div>`; },
   copyexp: () => { const t = $('#expc'); t.select(); try { navigator.clipboard.writeText(t.value).then(() => toast('Kod disalin.'), () => toast('Tekan lama pada kod untuk salin.')); } catch (e) { toast('Tekan lama pada kod untuk salin.'); } },
   key: d => { const k = String(d.k); if (k === '⌫') cur.pin = cur.pin.slice(0, -1); else if (k === '✓') { if (cur.pin === DB.set.pin) { cur.tOK = true; render(); return; } $('#pfb').textContent = 'PIN salah. Cuba lagi.'; cur.pin = ''; } else if (cur.pin.length < 6) cur.pin += k; $('#pin').innerHTML = Array.from({ length: Math.max(4, cur.pin.length) }, (_, i) => `<i class="${i < cur.pin.length ? 'on' : ''}"></i>`).join(''); if (cur.pin === DB.set.pin) { cur.tOK = true; setTimeout(render, 200); } },
