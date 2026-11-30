@@ -2,6 +2,7 @@
   ../jom-belajar-tahun-1-6/   year-picker version, no names (copies of the engine + lessons)
   ../jom-belajar-satu-fail.html            named app as one file
   ../jom-belajar-tahun-1-6-satu-fail.html  year-picker app as one file
+  ../jom-belajar-android/app/src/main/assets/index.html  same file, for the Android app
 Run: python3 build.py"""
 import os, re, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -35,4 +36,7 @@ open(os.path.join(gen, 'config.js'), 'w', encoding='utf-8').write(GENERIC_CONFIG
 shutil.copy(os.path.join(HERE, 'README.md'), os.path.join(gen, 'README.md'))
 single(HERE, os.path.join(ROOT, 'jom-belajar-satu-fail.html'))
 single(gen, os.path.join(ROOT, 'jom-belajar-tahun-1-6-satu-fail.html'))
+android_assets = os.path.join(ROOT, 'jom-belajar-android', 'app', 'src', 'main', 'assets')
+if os.path.isdir(android_assets):   # the Android app ships the Tahun 1-6 single file
+    shutil.copy(os.path.join(ROOT, 'jom-belajar-tahun-1-6-satu-fail.html'), os.path.join(android_assets, 'index.html'))
 print('built', gen)

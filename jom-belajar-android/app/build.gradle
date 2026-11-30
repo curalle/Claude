@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'my.jombelajar.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'my.jombelajar.tahun16'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Release signing comes from the command line, so the keystore never lives in the repo:
+    //   gradle assembleRelease -Pjb.store=/path/key.jks -Pjb.storePass=... -Pjb.alias=jombelajar -Pjb.keyPass=...
+    signingConfigs {
+        release {
+            if (project.hasProperty('jb.store')) {
+                storeFile file(project.property('jb.store'))
+                storePassword project.property('jb.storePass')
+                keyAlias project.property('jb.alias')
+                keyPassword project.property('jb.keyPass')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (project.hasProperty('jb.store')) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

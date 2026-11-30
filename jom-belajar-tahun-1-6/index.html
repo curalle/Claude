@@ -365,6 +365,23 @@ html.rm .stage .tfill{opacity:1}
 @media print{.bar,.recall,.row{display:none}body{background:#fff;color:#000}}
 </style>
 <div id="app"></div>
+<script>
+/* Android app: Android's WebView has no working speechSynthesis, so route speech to the
+   native TextToSpeech engine exposed as window.AndroidTTS. Does nothing in a normal browser. */
+(function () {
+  if (!window.AndroidTTS) return;
+  var pending = {}, n = 0;
+  window.SpeechSynthesisUtterance = function (t) { this.text = t; this.lang = 'ms-MY'; this.rate = 1; this.voice = null; this.onend = null; this.onerror = null; };
+  var ss = {
+    getVoices: function () { try { return JSON.parse(AndroidTTS.voices()).map(function (l) { return { lang: l, name: l }; }); } catch (e) { return []; } },
+    speak: function (u) { var id = 'u' + (++n); pending[id] = u; AndroidTTS.speak(id, String(u.text || ''), (u.voice && u.voice.lang) || u.lang || 'ms-MY', +u.rate || 1); },
+    cancel: function () { AndroidTTS.stop(); var p = pending; pending = {}; for (var k in p) { if (p[k].onerror) try { p[k].onerror({}); } catch (e) {} } },
+    addEventListener: function () {}
+  };
+  window.__jbTtsDone = function (id, ok) { var u = pending[id]; if (!u) return; delete pending[id]; var f = ok ? u.onend : u.onerror; if (f) try { f({}); } catch (e) {} };
+  Object.defineProperty(window, 'speechSynthesis', { value: ss, configurable: true });
+})();
+</script>
 <script src="anim.js"></script>
 <script src="gen.js"></script>
 <script src="data-t1.js"></script>
