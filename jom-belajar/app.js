@@ -30,6 +30,20 @@ const lowSubj = (s, ly) => ly === 1 && SUBLOW[s] ? SUBLOW[s] : s;
 const TP = ['', 'TP1 Tahu', 'TP2 Tahu dan faham', 'TP3 Boleh buat', 'TP4 Boleh buat dengan beradab', 'TP5 Beradab terpuji', 'TP6 Beradab mithali'];
 
 /* Give every chapter an id */
+/* Merge lesson extensions from the plus-t*.js files:
+   JBXQ.push([year, subject, chapterIndex, {sp, nota, n, ex, q, p}])  adds to a chapter
+   JBXQ.push([year, subject, 'new', {...chapter}])                    adds a new chapter */
+(window.JBXQ || []).forEach(([y, s, i, x]) => {
+  D[y] = D[y] || {}; D[y][s] = D[y][s] || [];
+  if (i === 'new') { D[y][s].push(x); return; }
+  const c = D[y][s][i]; if (!c) { console.warn('JBX: no chapter', y, s, i); return; }
+  if (x.sp) c.sp = x.sp;
+  if (x.nota) c.nota = (c.nota || []).concat(x.nota);
+  if (x.n) c.n = c.n.concat(x.n);
+  if (x.q) c.q = (c.q || []).concat(x.q);
+  if (x.p) c.p = (c.p || []).concat(x.p);
+  if (x.ex) Object.entries(x.ex).forEach(([k, v]) => { const nd = c.n[+k]; if (nd) nd[3] = (nd[3] || []).concat(v); });
+});
 const ALL = {};
 Object.keys(D).forEach(y => Object.keys(D[y]).forEach(s => D[y][s].forEach((c, i) => { c.id = `${y}-${s}-${i}`; c.year = +y; c.subj = s; c.idx = i; ALL[c.id] = c; })));
 const chs = (y, s) => (D[y] && D[y][s]) || [];
@@ -364,7 +378,7 @@ V.subj = ({ s: s0 }) => {
 };
 
 /* ---------- 4. chapter ---------- */
-const TABS = [['map', 'Peta Minda', '🧠'], ['learn', 'Belajar', '🎬'], ['game', 'Main', '🎮'], ['quiz', 'Kuiz', '✏️']];
+const TABS = [['map', 'Peta Minda', '🧠'], ['nota', 'Nota', '📖'], ['learn', 'Belajar', '🎬'], ['game', 'Main', '🎮'], ['quiz', 'Kuiz', '✏️']];
 V.ch = ({ id, tab = 'map', node }) => {
   const ch = chById(id), st = stu(cur.sid), p = P(st.id), c = chp(p, id);
   if (!c.seen) { c.seen = 1; save(); }
@@ -375,6 +389,7 @@ V.ch = ({ id, tab = 'map', node }) => {
     <nav class="tabs" role="tablist">${TABS.map(t => `<button role="tab" aria-selected="${t[0] === tab}" class="${t[0] === tab ? 'on' : ''}" data-a="tab" data-tab="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('')}</nav></section>
     <section class="band" id="tabc"></section>` + recallBtn();
   const host = $('#tabc');
+  if (tab === 'nota') host.innerHTML = notaHtml(ch);
   if (tab === 'map') {
     host.innerHTML = `<div class="mm-wrap"><div class="mm">${mindmapSvg(ch)}</div><div class="mmd"><p class="note">Sentuh setiap kotak untuk belajar. Tekan 🔊 untuk dengar.</p><div class="mml">${ch.n.map((n, i) => `<button class="mmi" data-a="node" data-i="${i}"><b>${H(n[0])}</b></button>`).join('')}</div><div id="mmd"></div></div></div>`;
     if (node != null) showNode(ch, node);
@@ -410,10 +425,19 @@ function mindmapSvg(ch) {
   return `<svg viewBox="0 0 400 270" class="stage mmsvg" role="img" aria-label="Peta minda ${esc(L(ch.t))}">${m}<g class="nw"><ellipse cx="${cx}" cy="${cy}" rx="78" ry="${ry}" fill="${col}"/>${tl.map((l, j) => `<text x="${cx}" y="${cy + (j - (tl.length - 1) / 2) * tlh}" text-anchor="middle" dominant-baseline="middle" font-size="${tf}" font-weight="800" style="fill:#fff;stroke:none">${esc(l)}</text>`).join('')}</g>${g}</svg>`;
 }
 function showNode(ch, i) {
-  const n = ch.n[i].map(L), box = $('#mmd'); if (!box) return;
+  const nd = ch.n[i], n = nd.slice(0, 3).map(L), more = (nd[3] || []).map(L), box = $('#mmd'); if (!box) return;
   document.querySelectorAll('.mn, .mmi').forEach(e => e.classList.toggle('sel', +e.dataset.i === i));
-  box.innerHTML = `<div class="nodecard" style="--c:${SUB[ch.subj].c}"><p class="kick">${i + 1} daripada ${ch.n.length}</p><h2>${H(n[0])}</h2><p class="big">${H(n[1])}</p>${n[2] ? `<p class="ex"><b>${ch.subj === 'en' ? 'Example' : 'Contoh'}:</b> ${H(n[2])}</p>` : ''}<div class="row"><button class="btn ghost" data-a="speak" data-t="${esc(n.join('. '))}">🔊 Dengar</button><button class="btn ghost" data-a="tab" data-tab="learn">🎬 Tonton animasi</button>${i < ch.n.length - 1 ? `<button class="btn" data-a="node" data-i="${i + 1}">Seterusnya ›</button>` : `<button class="btn" data-a="tab" data-tab="learn">Belajar ›</button>`}</div></div>`;
-  if (autoRead()) TTS.say(n.join('. '), chLang(ch));
+  box.innerHTML = `<div class="nodecard" style="--c:${SUB[ch.subj].c}"><p class="kick">${i + 1} daripada ${ch.n.length}</p><h2>${H(n[0])}</h2><p class="big">${H(n[1])}</p>${n[2] ? `<div class="ex"><b>${ch.subj === 'en' ? 'Examples' : 'Contoh'}:</b><ul>${[n[2], ...more].map(e => `<li>${H(e)}</li>`).join('')}</ul></div>` : ''}<div class="row"><button class="btn ghost" data-a="speak" data-t="${esc(n.concat(more).join('. '))}">🔊 Dengar</button><button class="btn ghost" data-a="tab" data-tab="learn">🎬 Tonton animasi</button>${i < ch.n.length - 1 ? `<button class="btn" data-a="node" data-i="${i + 1}">Seterusnya ›</button>` : `<button class="btn" data-a="tab" data-tab="learn">Belajar ›</button>`}</div></div>`;
+  if (autoRead()) TTS.say(n.concat(more).join('. '), chLang(ch));
+}
+/* Nota tab: learning standards covered + fuller notes with several examples each.
+   Chapters without written notes get notes built from their mindmap. */
+function notaHtml(ch) {
+  const en = ch.subj === 'en', sp = (ch.sp || []).map(L);
+  const secs = ch.nota ? ch.nota.map(x => [L(x[0]), L(x[1]), (x[2] || []).map(L), x[3] ? L(x[3]) : '']) : ch.n.map(nd => [L(nd[0]), L(nd[1]), [nd[2], ...(nd[3] || [])].filter(Boolean).map(L), '']);
+  return `${sp.length ? `<div class="spbox"><h2>${en ? 'In this chapter you will learn to' : 'Dalam bab ini kamu belajar'}</h2><ul>${sp.map(x => `<li>${H(x)}</li>`).join('')}</ul></div>` : ''}
+    <div class="notes">${secs.map((x, i) => `<article class="nsec" style="--c:${SUB[ch.subj].c}"><header><span class="nno">${i + 1}</span><h3>${H(x[0])}</h3><button class="ib sm" data-a="speak" data-t="${esc([x[0], x[1], ...x[2], x[3]].filter(Boolean).join('. '))}" aria-label="Dengar">🔊</button></header><p>${H(x[1])}</p>${x[2].length ? `<div class="exs">${x[2].map((e, k) => `<div class="exc"><span class="exn">${en ? 'Example' : 'Contoh'} ${k + 1}</span>${H(e)}</div>`).join('')}</div>` : ''}${x[3] ? `<p class="tip">💡 ${H(x[3])}</p>` : ''}</article>`).join('')}</div>
+    <div class="row center"><button class="btn ghost" data-a="tab" data-tab="learn">🎬 Tonton animasi</button><button class="btn big" data-a="tab" data-tab="quiz">✏️ Cuba kuiz ›</button></div>`;
 }
 function miniQ(host, q, ch) {
   host.innerHTML = `<p class="qt">${H(q.q)} <button class="ib sm" data-a="speak" data-t="${esc(q.q + '. ' + q.o.join(', '))}" aria-label="Dengar soalan">🔊</button></p>${q.fig ? figSvg(q.fig) : ''}<div class="opts">${q.o.map((o, i) => `<button class="opt" data-i="${i}">${H(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>`;

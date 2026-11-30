@@ -57,7 +57,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,g[data-a]:focus-visible
 .bt{flex:1 1 0}
 .bt span{line-height:1.15}
 @media(max-width:520px){.bt span{font-size:.92rem}}
-@media(max-width:430px){.bar .pill:not(.lang){display:none}.tabs button{flex:1 1 0;padding:6px 2px;font-size:.82rem}}
+@media(max-width:430px){.bar .pill:not(.lang){display:none}.tabs{gap:4px}.tabs button{flex:1 1 0;padding:6px 1px;font-size:.74rem;min-height:54px}.tabs button span{font-size:1.15rem}}
 .av{flex:none;border-radius:50%}
 @media(max-width:520px){.bar .pill:not(.lang){padding:4px 7px;font-size:.85rem}.bt .av{display:none}}
 /* role page */
@@ -297,6 +297,19 @@ html.rm .bal{animation:none!important;bottom:auto;top:30%}
 .binb{min-height:110px;border-radius:0 0 30px 30px;font-weight:800;font-size:1.15rem;padding:12px;border:4px solid}
 .binb.b0{background:var(--warmbg);border-color:var(--warm)}.binb.b1{background:color-mix(in srgb,#1971c2 14%,var(--card));border-color:#1971c2}
 .binb.good{background:var(--goodbg);border-color:var(--good)}.binb.wob{animation:wob .5s}
+/* nota */
+.spbox{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:16px}
+.spbox h2{font-size:1.15rem}.spbox ul{margin:.3em 0 0;padding-left:1.2em}.spbox li{margin:.25em 0}
+.notes{display:grid;gap:14px}
+.nsec{background:var(--card);border:3px solid var(--line);border-left:8px solid var(--c);border-radius:20px;padding:14px 16px}
+.nsec header{display:flex;align-items:center;gap:10px}.nsec h3{margin:0;flex:1;font-size:1.2rem}
+.nno{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center}
+.nsec p{font-size:1.08rem}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.exc{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:1.05rem;font-weight:700}
+.exn{display:block;font-size:.8rem;font-weight:800;color:var(--mut)}
+.tip{background:#fff9db;color:#3d2c00;border-radius:12px;padding:8px 12px;margin-bottom:0}
+.ex ul{margin:.3em 0 0;padding-left:1.2em}
 /* reward arcade */
 .ticket{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:center;max-width:620px;margin:22px auto 0;padding:16px 18px;border-radius:22px;background:var(--warmbg);border:3px dashed var(--warm);text-align:left}
 .ticket b{display:block;font-size:1.15rem}.ticket small{color:var(--mut)}
@@ -360,6 +373,7 @@ html.rm .stage .tfill{opacity:1}
 <script src="data-t4.js"></script>
 <script src="data-t5.js"></script>
 <script src="data-t6.js"></script>
+<script src="plus-t4-mt.js"></script>
 <script src="games.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>

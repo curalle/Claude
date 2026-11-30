@@ -5,7 +5,8 @@
 Run: python3 build.py"""
 import os, re, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-SHARED = ['index.html', 'app.js', 'anim.js', 'gen.js', 'games.js'] + [f'data-t{y}.js' for y in range(1, 7)]
+import glob
+SHARED = ['index.html', 'app.js', 'anim.js', 'gen.js', 'games.js'] + [f'data-t{y}.js' for y in range(1, 7)] + sorted(os.path.basename(f) for f in glob.glob(os.path.join(HERE, 'plus-*.js')))
 GENERIC_CONFIG = """/* Year-picker version: learners are school years, not named children. */
 window.JBCFG = {
   named: false,
