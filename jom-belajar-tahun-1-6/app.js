@@ -42,7 +42,11 @@ try { DB = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { DB = {}; }
 DB.set = Object.assign({ pin: '1234', dys: false, hc: false, rm: false, big: false, snd: true, sci: 'ms', auto: null }, DB.set || {});
 DB.st = DB.st || {}; DB.imp = DB.imp || {};
 let saveT = null;
-const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }, 150); };
+const flush = () => { clearTimeout(saveT); saveT = null; try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} };
+const save = () => { clearTimeout(saveT); saveT = setTimeout(flush, 150); };
+/* Never lose the last change when the page is closed, reloaded or put in the background */
+window.addEventListener('pagehide', () => { if (saveT) flush(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && saveT) flush(); });
 const P = id => (DB.st[id] = Object.assign({ ch: {}, rev: [], plc: {}, stars: 0, streak: { d: '', n: 0 }, time: {}, recall: {}, replay: {}, badges: [], assign: [], hist: [], done: { d: '', k: [] } }, DB.st[id] || {}));
 const stu = id => STU.find(s => s.id === id);
 
@@ -739,7 +743,7 @@ const A = {
   report: d => go('report', { id: d.id }),
   assign: d => { if (cur.view === 'assign') { cur.args = { id: d.id, s: d.s }; render(); } else go('assign', { id: d.id }); },
   import: () => { const s = importCode($('#impc').value); $('#ifb').textContent = s ? `Kemajuan ${s.short} diimport. Pilih "Kod" pada kad ${s.short}.` : 'Kod tidak sah. Pastikan disalin sepenuhnya.'; if (s) { cur.src = cur.src || {}; cur.src[s.id] = 'imp'; setTimeout(render, 900); } },
-  setpin: () => { const v = $('#newpin').value.trim(); if (!/^\d{4,6}$/.test(v)) { $('#nfb').textContent = 'PIN mesti 4 hingga 6 digit.'; return; } DB.set.pin = v; save(); $('#nfb').textContent = 'PIN baharu disimpan.'; },
+  setpin: () => { const v = $('#newpin').value.trim(); if (!/^\d{4,6}$/.test(v)) { $('#nfb').textContent = 'PIN mesti 4 hingga 6 digit.'; return; } DB.set.pin = v; flush(); $('#nfb').textContent = 'PIN baharu disimpan.'; },
   reset: (d, b) => { if (b.dataset.sure) { delete DB.st[d.id]; save(); $('#rfb').textContent = `Kemajuan ${stu(d.id).short} dipadam.`; setTimeout(render, 900); } else { b.dataset.sure = 1; b.textContent = 'Pasti? Tekan sekali lagi'; } },
   print: () => { try { window.print(); } catch (e) {} $('#cfb').textContent = 'Jika tetingkap cetak tidak muncul, salin teks dan tampal ke dokumen.'; },
   copy: () => { try { navigator.clipboard.writeText(cur.reportTxt).then(() => { $('#cfb').textContent = 'Teks disalin.'; }, () => { $('#cfb').textContent = 'Pilih teks di atas dan salin.'; }); } catch (e) { $('#cfb').textContent = 'Pilih teks di atas dan salin.'; } }
