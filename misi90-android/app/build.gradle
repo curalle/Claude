@@ -1,0 +1,44 @@
+plugins { id 'com.android.application' }
+
+def ksProps = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) ksProps.load(new FileInputStream(ksFile))
+
+android {
+    namespace 'my.misi90'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'my.misi90'
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ksProps['storeFile'])
+                storePassword ksProps['storePassword']
+                keyAlias ksProps['keyAlias']
+                keyPassword ksProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// The app's screen is the same page as the web version: copy it in at build time.
+def copyWeb = tasks.register('copyWeb', Copy) {
+    from(rootProject.file('../misi90/index.html'))
+    into(layout.projectDirectory.dir('src/main/assets'))
+}
+tasks.named('preBuild') { dependsOn copyWeb }
