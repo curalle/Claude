@@ -16,4 +16,4 @@ echo "sdk.dir=/path/to/android-sdk" > local.properties
 gradle assembleRelease
 ```
 
-The release build is signed with `misi90-release.keystore` when `keystore.properties` exists (both are git-ignored), and with the debug key otherwise. An update installs over the old app only if it is signed with the same key.
+The release build is signed with `misi90-release.keystore` when `keystore.properties` exists (both are git-ignored; they are kept in the private repository `curalle/misi90-keys`), and with the debug key otherwise. An update installs over the old app only if it is signed with the same key.
