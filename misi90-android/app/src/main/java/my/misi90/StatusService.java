@@ -6,7 +6,12 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -17,7 +22,8 @@ import org.json.JSONObject;
 import java.util.Calendar;
 
 /** Keeps one quiet notification in the shade: fasting timer, calories, next reminder, medicines not yet taken. */
-public class StatusService extends Service {
+public class StatusService extends Service implements SensorEventListener {
+    private boolean stepsOn;
     static final int NID = 9090;
     private static StatusService live;
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -63,11 +69,32 @@ public class StatusService extends Service {
         startForeground(NID, build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
         h.removeCallbacks(tick);
         h.post(tick);
+        startSteps();
         return START_STICKY;
     }
 
+    void startSteps() {
+        if (stepsOn) return;
+        if (checkSelfPermission(android.Manifest.permission.ACTIVITY_RECOGNITION) != PackageManager.PERMISSION_GRANTED) return;
+        SensorManager sm = getSystemService(SensorManager.class);
+        Sensor sc = sm == null ? null : sm.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
+        Store.prefs(this).edit().putBoolean("hasStepSensor", sc != null).apply();
+        if (sc == null) return;
+        stepsOn = sm.registerListener(this, sc, SensorManager.SENSOR_DELAY_NORMAL, 60_000_000);
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent e) {
+        if (e.values.length > 0) Store.onStepTotal(this, (long) e.values[0]);
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor s, int a) {}
+
     @Override
     public void onDestroy() {
+        if (stepsOn) getSystemService(SensorManager.class).unregisterListener(this);
+        stepsOn = false;
         h.removeCallbacks(tick);
         if (live == this) live = null;
         super.onDestroy();
@@ -83,6 +110,7 @@ public class StatusService extends Service {
             stopSelf();
             return;
         }
+        startSteps();
         getSystemService(NotificationManager.class).notify(NID, build());
     }
 
@@ -100,6 +128,9 @@ public class StatusService extends Service {
         String line = "Makan " + (fresh ? s.optInt("kin") : 0) + "/" + s.optInt("kcal", 1500)
                 + " · Bakar " + (fresh ? s.optInt("kout") : 0) + "/" + s.optInt("burn", 500)
                 + " · Air " + (fresh ? s.optInt("water") : 0) + "/" + s.optInt("waterT", 12);
+        long steps = Store.stepsToday(this);
+        if (steps < 0) steps = fresh ? s.optInt("steps") : 0;
+        line += " · Langkah " + steps + "/" + s.optInt("stepT", 7500);
 
         StringBuilder big = new StringBuilder(line);
         JSONArray rems = s.optJSONArray("rems");

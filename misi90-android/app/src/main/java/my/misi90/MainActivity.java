@@ -82,8 +82,12 @@ public class MainActivity extends Activity {
             ttsReady = r >= 0 || tts.setLanguage(Locale.getDefault()) >= 0;
         });
 
+        ArrayList<String> ask = new ArrayList<>();
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
+            ask.add(Manifest.permission.POST_NOTIFICATIONS);
+        if (checkSelfPermission(Manifest.permission.ACTIVITY_RECOGNITION) != PackageManager.PERMISSION_GRANTED)
+            ask.add(Manifest.permission.ACTIVITY_RECOGNITION);
+        if (!ask.isEmpty()) requestPermissions(ask.toArray(new String[0]), REQ_NOTIF);
         Reminders.scheduleAll(this);
         StatusService.refresh(this);
     }
@@ -123,7 +127,10 @@ public class MainActivity extends Activity {
             if (ok) startListening();
             else speech("state", "denied");
         }
-        if (code == REQ_NOTIF && ok) StatusService.refresh(this);
+        if (code == REQ_NOTIF) {
+            StatusService.refresh(this); // starts step counting if it was just allowed
+            js("window.__nat&&window.__nat.resume&&window.__nat.resume()");
+        }
     }
 
     private void openCamera() throws Exception {
@@ -200,6 +207,11 @@ public class MainActivity extends Activity {
             Store.prefs(MainActivity.this).edit().putString("state", json).apply();
             Reminders.scheduleAll(MainActivity.this);
             runOnUiThread(() -> StatusService.refresh(MainActivity.this));
+        }
+
+        @JavascriptInterface
+        public long steps() {
+            return Store.stepsToday(MainActivity.this);
         }
 
         @JavascriptInterface

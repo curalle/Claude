@@ -92,6 +92,29 @@ final class Store {
         return a;
     }
 
+    /** Cumulative step-counter reading from the phone's sensor -> today's steps. */
+    static synchronized void onStepTotal(Context c, long total) {
+        SharedPreferences p = prefs(c);
+        String today = today();
+        long last = p.getLong("stepLast", -1), base = p.getLong("stepBase", total);
+        String date = p.getString("stepDate", "");
+        if (!today.equals(date)) {
+            base = (last >= 0 && total >= last) ? last : total; // steps since the last reading count to the new day
+            date = today;
+        } else if (total < last) {
+            base = total - p.getLong("stepToday", 0); // phone restarted: the counter began again at 0
+        }
+        long steps = Math.max(0, total - base);
+        p.edit().putLong("stepLast", total).putLong("stepBase", base).putString("stepDate", date).putLong("stepToday", steps).apply();
+    }
+
+    /** Today's steps, or -1 when the phone has no step sensor or no reading yet today. */
+    static long stepsToday(Context c) {
+        SharedPreferences p = prefs(c);
+        if (!p.getBoolean("hasStepSensor", false)) return -1;
+        return today().equals(p.getString("stepDate", "")) ? p.getLong("stepToday", 0) : 0;
+    }
+
     static void channels(Context c) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         NotificationChannel r = new NotificationChannel(CH_REMIND, "Peringatan ubat, gym & makan", NotificationManager.IMPORTANCE_HIGH);
